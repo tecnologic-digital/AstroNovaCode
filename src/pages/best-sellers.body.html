@@ -1,0 +1,22 @@
+<section class="anc-catalog" id="buscador" aria-labelledby="anc-cat-title" style="max-width:1320px;margin:0 auto;padding:10px 16px 28px;display:flex;flex-direction:column;gap:10px;">
+  <div class="anc-cat-head">
+    <span class="anc-kicker">Ranking</span>
+    <h2 id="anc-cat-title">Más vendidos</h2>
+    <p id="anc-ginfo">Los productos con más pedidos en Astro Nova Code</p>
+  </div>
+  <div class="anc-cat-main">
+    <div class="anc-toolbar">
+      <label class="anc-searchbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="anc-q" placeholder="Filtrar los más vendidos…" autocomplete="off" aria-label="Buscar">
+      </label>
+      <label class="anc-toggle"><input type="checkbox" id="anc-stock"><span>Solo en stock</span></label>
+      <div class="anc-seg" role="group" aria-label="Vista">
+        <button type="button" data-view="cards" aria-label="Tarjetas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+        <button type="button" data-view="list" aria-label="Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      </div>
+    </div>
+    <p class="anc-error" id="anc-error" role="alert" hidden></p>
+    <div id="anc-grid" aria-live="polite"></div>
+  </div>
+</section>

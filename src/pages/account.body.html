@@ -1,0 +1,49 @@
+<section class="anc-acct" id="anc-account">
+  <!-- Menú de la cuenta -->
+  <aside class="anc-aside">
+    <div class="anc-card anc-who">
+      <span class="anc-ico anc-ico-me" id="anc-who-avatar">◉</span>
+      <div style="min-width:0;flex:1;">
+        <b class="anc-strong" id="anc-who-name">Invitado</b>
+        <div class="anc-muted anc-small" id="anc-who-email">Inicia sesión</div>
+      </div>
+      <button class="anc-btn anc-btn-small" id="anc-signout" hidden>Cerrar</button>
+    </div>
+    <div class="anc-purse" id="anc-purse" hidden>
+      <div><span class="anc-purse-label">Saldo disponible</span><span class="anc-purse-value" id="anc-purse-value">S/ 0.00</span></div>
+      <button class="anc-btn anc-btn-small anc-btn-gold" id="anc-purse-topup">Recargar</button>
+    </div>
+    <nav class="anc-menu" aria-label="Secciones de la cuenta">
+      <div class="anc-menu-label">Resumen</div>
+      <a href="/account" data-sec="home" aria-current="page"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span><span class="anc-menu-text">Mi panel</span></a>
+      <div class="anc-menu-label">Compras</div>
+      <a href="/account/orders" data-sec="orders"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2"/></svg></span><span class="anc-menu-text">Mis pedidos</span><span class="anc-count" data-count="orders"></span></a>
+      <a href="/account/payments" data-sec="payments"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM4 11h16"/></svg></span><span class="anc-menu-text">Pagos</span></a>
+      <a href="/account/warranty" data-sec="warranty"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span><span class="anc-menu-text">Garantías</span><span class="anc-count" data-count="warranty"></span></a>
+      <div class="anc-menu-label">Cuenta</div>
+      <a href="/account/wallet" data-sec="wallet"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14.5h.01"/></svg></span><span class="anc-menu-text">Billetera</span></a>
+      <a href="/account/settings" data-sec="settings"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L8.9 4.5A7 7 0 0 0 7 5.5L4.6 4.5l-2 3.5L4.6 9.5A7 7 0 0 0 4.5 12a7 7 0 0 0 .1 1l-2 1.5 2 3.5 2.4-1a7 7 0 0 0 1.7 1l.6 1.5h5l.6-1.5a7 7 0 0 0 1.7-1l2.4 1 2-3.5-2-1.5a7 7 0 0 0 .1-1z"/></svg></span><span class="anc-menu-text">Ajustes</span></a>
+      <a href="/support" data-sec="support"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2zM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2zM17 16v1a3 3 0 0 1-3 3h-2"/></svg></span><span class="anc-menu-text">Soporte</span><span class="anc-count anc-count-new" data-count="new"></span></a>
+    </nav>
+  </aside>
+
+  <!-- Contenido -->
+  <div class="anc-content" id="anc-account-home">
+    <div class="anc-card" style="padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+      <div class="anc-phead"><span class="anc-tag">Panel</span><h1 class="anc-h1" style="font-size:24px;">Hola, <span id="anc-hello">invitado</span></h1>
+        <p class="anc-phead-sub">Aquí ves tu saldo, tus pedidos activos y tus garantías de un vistazo.</p></div>
+      <div id="anc-notlogged" class="anc-login-note">Inicia sesión para ver tu panel completo. <a href="/login?next=/account" style="font-weight:800;text-decoration:underline;">Inicia sesión</a></div>
+      <div class="anc-stats" id="anc-acct-stats">
+        <div class="anc-stat anc-stat-hero"><span class="anc-stat-label">Saldo</span><span class="anc-stat-value" id="anc-acct-balance">S/ 0.00</span><a class="anc-btn anc-btn-gold anc-btn-small" href="/account/wallet">Recargar</a></div>
+        <div class="anc-stat"><span class="anc-stat-label">Pedidos activos</span><span class="anc-stat-value" id="anc-acct-active">0</span></div>
+        <div class="anc-stat"><span class="anc-stat-label">Suscripciones</span><span class="anc-stat-value" id="anc-acct-subs">0</span></div>
+        <div class="anc-stat"><span class="anc-stat-label">Garantías abiertas</span><span class="anc-stat-value" id="anc-acct-warranty">0</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="anc-btn" href="/account/orders">Mis pedidos</a>
+        <a class="anc-btn" href="/products">Comprar</a>
+        <a class="anc-btn" href="/support">Abrir soporte</a>
+      </div>
+    </div>
+  </div>
+</section>

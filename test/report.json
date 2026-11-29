@@ -1,0 +1,93 @@
+{
+  "checks": [
+    {
+      "name": "Home: H1 del hero",
+      "pass": true
+    },
+    {
+      "name": "Home: contadores de productos",
+      "pass": true
+    },
+    {
+      "name": "Home: grid de catálogo poblado",
+      "pass": true
+    },
+    {
+      "name": "Home: sidebar de categorías",
+      "pass": true
+    },
+    {
+      "name": "Filtro: categoría VPN",
+      "pass": true
+    },
+    {
+      "name": "Búsqueda: \"vpn\" filtra",
+      "pass": true
+    },
+    {
+      "name": "Búsqueda: sin resultados muestra estado vacío",
+      "pass": true
+    },
+    {
+      "name": "Moneda USD cambia precios a $",
+      "pass": true
+    },
+    {
+      "name": "Modal: quick view abierto",
+      "pass": true
+    },
+    {
+      "name": "Modal: lista de planes",
+      "pass": true
+    },
+    {
+      "name": "Modal: total dinámico",
+      "pass": true
+    },
+    {
+      "name": "Modal: se cierra con X",
+      "pass": true
+    },
+    {
+      "name": "Atajo \"/\" enfoca buscador",
+      "pass": false
+    },
+    {
+      "name": "Móvil: tab bar visible",
+      "pass": true
+    },
+    {
+      "name": "Móvil: hero compacto",
+      "pass": true
+    },
+    {
+      "name": "Móvil: 2 columnas de producto",
+      "pass": true
+    },
+    {
+      "name": "Móvil: sin scroll horizontal",
+      "pass": true
+    },
+    {
+      "name": "Registro redirige a /account",
+      "pass": true
+    },
+    {
+      "name": "Cuenta muestra usuario",
+      "pass": true
+    },
+    {
+      "name": "Checkout: saldo insuficiente se reporta",
+      "pass": true
+    },
+    {
+      "name": "Billetera: recarga pendiente no suma saldo de forma falsa",
+      "pass": true
+    },
+    {
+      "name": "CEO: sin acceso, muestra pantalla restringida",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

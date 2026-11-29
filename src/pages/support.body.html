@@ -1,0 +1,33 @@
+<section class="anc-shop" id="anc-support" style="max-width:620px;padding-top:20px;">
+  <div class="anc-card" style="padding:20px 22px;display:flex;flex-direction:column;gap:12px;">
+    <div class="anc-phead"><span class="anc-tag">Soporte</span><h1 class="anc-h1" style="font-size:30px;">Contacto y soporte</h1>
+      <p class="anc-phead-sub">Personas reales, en el mismo chat de tus pedidos. Elige un tema y cuéntanos en qué te ayudamos.</p></div>
+    <p class="anc-error" id="anc-support-err" hidden role="alert"></p>
+    <form class="anc-authform" id="anc-support-form">
+      <label>Correo (para responder)
+        <input type="email" id="anc-support-email" placeholder="tucorreo@ejemplo.com" required>
+      </label>
+      <label>Asunto
+        <select id="anc-support-subject">
+          <option>Un pedido no llega</option>
+          <option>Problema con un login</option>
+          <option>Problema de pago</option>
+          <option>Solicitar garantía</option>
+          <option>Recarga de billetera</option>
+          <option>Otro</option>
+        </select>
+      </label>
+      <label>Código del pedido (opcional)
+        <input type="text" id="anc-support-code" placeholder="ANC-…">
+      </label>
+      <label>Mensaje
+        <textarea id="anc-support-msg" rows="4" required placeholder="Cuéntanos los detalles…"></textarea>
+      </label>
+      <button class="anc-btn anc-btn-primary anc-btn-wide" type="submit" id="anc-support-send">Enviar solicitud</button>
+    </form>
+    <div class="anc-card" style="padding:12px;background:var(--soft);">
+      <b>Horario y canales</b>
+      <p class="anc-muted anc-small" style="margin:4px 0 0;">Atención en horario extendido. Si tu pedido ya está registrado, escríbenos y lo tomamos de ahí.</p>
+    </div>
+  </div>
+</section>

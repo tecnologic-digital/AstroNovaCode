@@ -1,0 +1,26 @@
+<section class="anc-acct" id="anc-orders">
+  <aside class="anc-aside">
+    <div class="anc-card anc-who"><span class="anc-ico anc-ico-me">◉</span><div style="min-width:0"><b class="anc-strong" data-who-name>Invitado</b><div class="anc-muted anc-small" data-who-email>Inicia sesión</div></div></div>
+    <nav class="anc-menu" aria-label="Secciones de la cuenta">
+      <div class="anc-menu-label">Compras</div>
+      <a href="/account" data-sec="home"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span><span class="anc-menu-text">Mi panel</span></a>
+      <a href="/account/orders" data-sec="orders" aria-current="page"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2"/></svg></span><span class="anc-menu-text">Mis pedidos</span></a>
+      <a href="/account/warranty" data-sec="warranty"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span><span class="anc-menu-text">Garantías</span></a>
+      <a href="/account/wallet" data-sec="wallet"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/></svg></span><span class="anc-menu-text">Billetera</span></a>
+      <a href="/support" data-sec="support"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2zM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/></svg></span><span class="anc-menu-text">Soporte</span></a>
+      <a href="/account/settings" data-sec="settings"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg></span><span class="anc-menu-text">Ajustes</span></a>
+    </nav>
+  </aside>
+  <div class="anc-content" style="display:flex;flex-direction:column;gap:10px;">
+    <div class="anc-card" style="padding:2px 2px 4px;"><div class="anc-phead"><span class="anc-tag">Compras</span><h1 class="anc-h1" style="font-size:30px;">Mis pedidos</h1><p class="anc-phead-sub">Cada pedido muestra su avance; los entregados muestran su login.</p></div></div>
+    <div class="anc-filterbar">
+      <div class="anc-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="anc-order-q" placeholder="Buscar por producto o código…" aria-label="Buscar pedidos"></div>
+      <div class="anc-seg" role="group" aria-label="Filtrar">
+        <button data-st="all" aria-pressed="true">Todos</button>
+        <button data-st="active">Activos</button>
+        <button data-st="done">Entregados</button>
+      </div>
+    </div>
+    <div class="anc-card" style="overflow-x:auto;" id="anc-orders-body"><p class="anc-empty">Inicia sesión para ver tus pedidos.</p></div>
+  </div>
+</section>

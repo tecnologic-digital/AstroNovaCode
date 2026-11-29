@@ -1,0 +1,17 @@
+{
+  "name": "astro-nova-code",
+  "version": "1.0.0",
+  "description": "Astro Nova Code — tienda de suscripciones digitales premium (frontend vanilla + backend Node sin dependencias).",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "build": "node build.mjs",
+    "test": "node test/audit.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "license": "ISC"
+}

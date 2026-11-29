@@ -1,0 +1,241 @@
+<!-- Panel privado del CEO: protegido en el servidor (rol ceo). -->
+<section class="anc-ceo" id="anc-ceo">
+  <div class="anc-cat-head">
+    <span class="anc-kicker">Administración</span>
+    <h2 style="font-family:var(--font-pixel);font-weight:600;font-size:26px;">Panel del CEO</h2>
+    <p id="anc-ceo-status" class="anc-muted">Verificando acceso…</p>
+  </div>
+
+  <!-- Acceso restringido: se muestra si no hay sesión de CEO -->
+  <div class="anc-card" id="anc-ceo-denied" hidden style="padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center;">
+    <div class="anc-gone-mark" style="width:52px;height:52px;display:grid;place-items:center;font-size:24px;font-weight:800;background:var(--tile-urgent);color:var(--tile-ink);">⚠</div>
+    <b style="font-size:16px;">Acceso restringido</b>
+    <p class="anc-muted anc-small" id="anc-ceo-denied-msg">Necesitas iniciar sesión con una cuenta del CEO para administrar el inventario.</p>
+    <div class="anc-gone-actions"><a class="anc-btn anc-btn-primary" href="/login?next=/panel-privado-ceo">Iniciar sesión</a></div>
+  </div>
+
+  <div id="anc-ceo-app" hidden>
+    <div class="anc-stats" id="anc-ceo-stats" style="margin-bottom:10px;">
+      <div class="anc-stat anc-stat-hero"><span class="anc-stat-label">Ventas</span><span class="anc-stat-value" data-stat="sales">–</span></div>
+      <div class="anc-stat"><span class="anc-stat-label">Productos</span><span class="anc-stat-value" data-stat="products">–</span></div>
+      <div class="anc-stat"><span class="anc-stat-label">En stock</span><span class="anc-stat-value" data-stat="inStock">–</span></div>
+      <div class="anc-stat"><span class="anc-stat-label">Pedidos</span><span class="anc-stat-value" data-stat="orders">–</span></div>
+      <div class="anc-stat"><span class="anc-stat-label">Clientes</span><span class="anc-stat-value" data-stat="customers">–</span></div>
+    </div>
+
+    <div class="anc-ceo-grid">
+      <div class="anc-card anc-ceo-side">
+        <nav class="anc-ceo-nav" id="anc-ceo-nav" aria-label="Secciones del panel">
+          <a href="#productos" data-tab="productos" aria-current="page">▦ Productos</a>
+          <a href="#planes" data-tab="planes">⏱ Planes y precios</a>
+          <a href="#categorias" data-tab="categorias">◉ Categorías</a>
+          <a href="#pedidos" data-tab="pedidos">🧾 Pedidos</a>
+          <a href="#pagos" data-tab="pagos">💳 Pagos</a>
+          <a href="#clientes" data-tab="clientes">◉ Clientes</a>
+          <a href="#garantias" data-tab="garantias">🛡 Garantías</a>
+          <a href="#banners" data-tab="banners">▭ Banners y cinta</a>
+          <a href="#premium-plans" data-tab="premium-plans">✦ Premium Plans</a>
+        </nav>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;min-width:0;">
+        <!-- 1. PRODUCTOS -->
+        <div class="anc-card" data-pane="productos">
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Productos</h3>
+            <div class="anc-filterbar" style="gap:8px;">
+              <input type="search" id="anc-ceo-prod-q" class="anc-ceo-input" placeholder="Buscar producto…" aria-label="Buscar producto">
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-new">+ Nuevo producto</button>
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-refresh">Recargar</button>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="anc-ceo-grid-table" id="anc-ceo-product-table">
+              <thead><tr><th>Producto</th><th>Categoría</th><th>Estado</th><th>Stock</th><th>Precio base</th><th style="text-align:right;">Acciones</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- EDITOR DE PRODUCTO -->
+        <div class="anc-card" data-pane="editor" hidden>
+          <div class="anc-card-head"><h3 style="margin:0;font-size:15.5px;" id="anc-ceo-editor-title">Nuevo producto</h3><button type="button" class="anc-btn anc-btn-small" id="anc-ceo-editor-close">Cerrar</button></div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+            <div class="anc-form-grid">
+              <label class="anc-label">Slug<input type="text" id="anc-ceo-p-slug" placeholder="chatgpt-plus"></label>
+              <label class="anc-label">Nombre<input type="text" id="anc-ceo-p-name" placeholder="ChatGPT Plus"></label>
+              <label class="anc-label">Categoría<select id="anc-ceo-p-cat"></select></label>
+              <label class="anc-label">Color / Gema<select id="anc-ceo-p-hue">
+                <option value="6">Azul (Blue)</option>
+                <option value="2">Celeste / Cyan</option>
+                <option value="5">Menta (Verde claro)</option>
+                <option value="0">Esmeralda (Verde oscuro)</option>
+                <option value="3">Amatista (Morado)</option>
+                <option value="4">Dorado (Oro)</option>
+                <option value="1">Pizarra (Gris)</option>
+              </select></label>
+              <label class="anc-label">Icono / glifo<input type="text" id="anc-ceo-p-icon" value="🧠"></label>
+              <label class="anc-label">Estado<select id="anc-ceo-p-status"><option value="available">Publicado (DISPONIBLE)</option><option value="onorder">Publicado (A PEDIDO)</option><option value="outofstock">Agotado</option><option value="hidden">Despublicado</option></select></label>
+              <label class="anc-label">Entrega<select id="anc-ceo-p-delivery"><option value="instant">Inmediata</option><option value="manual">Manual</option></select></label>
+              <label class="anc-label">Garantía<input type="text" id="anc-ceo-p-warranty" placeholder="Garantía 3 días"></label>
+              <label class="anc-label" style="grid-column:span 2;">Imagen / Logotipo del producto (URL o subir archivo)
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <div id="anc-ceo-p-preview" class="anc-tile-face" style="width:46px;height:46px;font-size:24px;flex:none;background:var(--g-5);">🧠</div>
+                  <input type="text" id="anc-ceo-p-image" placeholder="https://... o sube una imagen" style="flex:1 1 200px;">
+                  <label class="anc-chipbtn" style="cursor:pointer;margin:0;">Subir logo<input type="file" id="anc-ceo-p-image-file" accept="image/*" hidden></label>
+                  <button type="button" class="anc-chipbtn" id="anc-ceo-p-image-clear">Quitar</button>
+                </div>
+              </label>
+              <label class="anc-label" style="grid-column:span 2;">Descripción<textarea id="anc-ceo-p-desc" rows="3" style="border:2px solid var(--line);border-radius:var(--radius-control);background:var(--field);padding:8px 12px;resize:vertical;"></textarea></label>
+            </div>
+            <div class="anc-plans-editor" id="anc-ceo-plans">
+              <div class="anc-filterbar" style="justify-content:space-between;">
+                <b style="font-size:13px;">Planes (Nombre · Duración · S/ · US$ · Desc % · Stock)</b>
+                <button type="button" class="anc-chipbtn" id="anc-ceo-plan-add">+ Añadir plan</button>
+              </div>
+              <div id="anc-ceo-plan-rows" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+            <div class="anc-filterbar" style="justify-content:flex-end;">
+              <button type="button" class="anc-btn anc-btn-small anc-danger" id="anc-ceo-p-delete" hidden>Eliminar producto</button>
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-p-cancel">Cancelar</button>
+              <button type="button" class="anc-btn anc-btn-primary anc-btn-small" id="anc-ceo-p-save">Guardar y publicar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. PLANES Y PRECIOS -->
+        <div class="anc-card" data-pane="planes" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Planes y precios</h3>
+            <div class="anc-filterbar" style="gap:8px;">
+              <input type="search" id="anc-ceo-plans-q" class="anc-ceo-input" placeholder="Filtrar producto…" aria-label="Filtrar producto en planes">
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-plans-reload">Recargar</button>
+            </div>
+          </div>
+          <p class="anc-muted anc-small" style="margin:12px 14px 4px;">Edita precios en PEN / USD, duración, descuento y stock por cada plan y guarda los cambios directo en el catálogo.</p>
+          <div id="anc-ceo-plans-list" style="padding:10px 14px 14px;display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+
+        <!-- 3. CATEGORÍAS -->
+        <div class="anc-card" data-pane="categorias" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Categorías</h3>
+            <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-cat-reset">Nueva categoría</button>
+          </div>
+          <div style="padding:14px;display:flex;flex-direction:column;gap:12px;">
+            <div class="anc-ceo-cat-form">
+              <label class="anc-label">ID (slug)<input type="text" id="anc-ceo-cat-id" placeholder="ia"></label>
+              <label class="anc-label">Nombre<input type="text" id="anc-ceo-cat-name" placeholder="Inteligencia artificial"></label>
+              <label class="anc-label">Icono<input type="text" id="anc-ceo-cat-icon" value="📁" placeholder="🧠"></label>
+              <label class="anc-label">Logotipo / Imagen (opcional)
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <input type="text" id="anc-ceo-cat-image" placeholder="URL de logo o sube imagen" style="flex:1 1 auto;min-width:0;">
+                  <label class="anc-chipbtn" style="cursor:pointer;margin:0;white-space:nowrap;">Subir<input type="file" id="anc-ceo-cat-image-file" accept="image/*" hidden></label>
+                </div>
+              </label>
+              <button type="button" class="anc-btn anc-btn-primary anc-btn-small" id="anc-ceo-cat-save" style="align-self:end;">Guardar categoría</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="anc-ceo-grid-table" id="anc-ceo-cat-table">
+                <thead><tr><th>Icono</th><th>Nombre</th><th>ID</th><th>Productos</th><th style="text-align:right;">Acciones</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. PEDIDOS -->
+        <div class="anc-card" data-pane="pedidos" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Pedidos</h3>
+            <div class="anc-filterbar" style="gap:8px;">
+              <input type="text" id="anc-ceo-wsp-num" class="anc-ceo-input" placeholder="WhatsApp (ej. 51999999999)" aria-label="Número de WhatsApp para pedidos" style="width:200px;">
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-wsp-save">Guardar WSP</button>
+              <select id="anc-ceo-orders-filter" class="anc-ceo-input" aria-label="Filtrar estado de pedidos">
+                <option value="all">Todos los estados</option>
+                <option value="pending">Pendiente</option>
+                <option value="paid">Pagado</option>
+                <option value="delivered">Entregado</option>
+                <option value="done">Completado</option>
+                <option value="failed">Fallido</option>
+              </select>
+              <span class="anc-muted anc-small" id="anc-ceo-orders-count"></span>
+            </div>
+          </div>
+          <div style="overflow-x:auto;"><table class="anc-ceo-grid-table" id="anc-ceo-orders-table"><thead><tr><th>Código</th><th>Cliente</th><th>Producto</th><th>Monto</th><th>Método</th><th>Ref / Order ID</th><th>Estado</th><th>Login / entrega</th><th style="text-align:right;">Acciones</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <!-- 5. PAGOS -->
+        <div class="anc-card" data-pane="pagos" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Pagos y verificación</h3>
+            <select id="anc-ceo-pay-filter" class="anc-ceo-input" aria-label="Filtrar pagos">
+              <option value="all">Todos</option>
+              <option value="pending">Sin verificar</option>
+              <option value="verified">Verificados</option>
+            </select>
+          </div>
+          <p class="anc-muted anc-small" style="margin:12px 14px 6px;">Un pago queda <b>verificado</b> cuando lo confirmas aquí tras validar la transferencia o la red (Yape / Plin / Binance Pay / USDT / PayPal). Solo entonces el pedido cuenta como pagado.</p>
+          <div style="overflow-x:auto;"><table class="anc-ceo-grid-table" id="anc-ceo-pay-table"><thead><tr><th>Código</th><th>Cliente</th><th>Monto</th><th>Método</th><th>Ref / Order ID</th><th>Estado</th><th>Verificado</th><th style="text-align:right;">Acciones</th></tr></thead><tbody></tbody></table></div>
+
+          <div class="anc-card-head" style="margin-top:10px;border-top:1px solid var(--line);"><h4 style="margin:0;font-size:14px;">Recargas de billetera</h4></div>
+          <div style="overflow-x:auto;"><table class="anc-ceo-grid-table" id="anc-ceo-topups-table"><thead><tr><th>Referencia</th><th>Cliente</th><th>Monto</th><th>Método</th><th>Ref / Order ID</th><th>Estado</th><th style="text-align:right;">Acciones</th></tr></thead><tbody></tbody></table></div>
+
+          <div class="anc-card-head" style="margin-top:10px;border-top:1px solid var(--line);">
+            <h4 style="margin:0;font-size:14px;">Métodos de pago (editar, guardar, eliminar)</h4>
+            <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-pm-add">+ Añadir método</button>
+          </div>
+          <p class="anc-muted anc-small" style="margin:10px 14px 4px;">Edita manualmente cada método de pago (Pay ID, Nombre Binance, cuentas, bonus, estado) y guarda o elimina según necesites. Los métodos activos aparecen automáticamente en el checkout y en recargas.</p>
+          <div id="anc-ceo-pay-methods" class="anc-ceo-methods-grid"></div>
+        </div>
+
+        <!-- 6. CLIENTES -->
+        <div class="anc-card" data-pane="clientes" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Clientes</h3>
+            <input type="search" id="anc-ceo-cust-q" class="anc-ceo-input" placeholder="Buscar por correo…" aria-label="Buscar cliente">
+          </div>
+          <div style="overflow-x:auto;margin-top:8px;"><table class="anc-ceo-grid-table" id="anc-ceo-customers-table"><thead><tr><th>Correo</th><th>Pedidos</th><th>Saldo</th><th>Desde</th><th style="text-align:right;">Saldo / Acciones</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <!-- 7. GARANTÍAS -->
+        <div class="anc-card" data-pane="garantias" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Garantías</h3>
+            <select id="anc-ceo-warranty-filter" class="anc-ceo-input" aria-label="Filtrar garantías">
+              <option value="abierta">Abiertas</option>
+              <option value="all">Todas</option>
+            </select>
+          </div>
+          <div style="overflow-x:auto;margin-top:8px;"><table class="anc-ceo-grid-table" id="anc-ceo-warranty-table"><thead><tr><th>Pedido</th><th>Cliente</th><th>Producto</th><th>Motivo</th><th>Estado</th><th>Abierta</th><th style="text-align:right;">Resolver</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <!-- 8. BANNERS / CINTA -->
+        <div class="anc-card" data-pane="banners" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Cinta y banners</h3>
+            <div class="anc-filterbar" style="gap:8px;">
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-banner-add">+ Añadir anuncio</button>
+              <button type="button" class="anc-btn anc-btn-primary anc-btn-small" id="anc-ceo-banner-save">Guardar y publicar</button>
+            </div>
+          </div>
+          <p class="anc-muted anc-small" style="margin:12px 14px 6px;">Las entradas de la cinta superior (anuncios) se editan aquí y se publican en toda la tienda en tiempo real.</p>
+          <div id="anc-ceo-banners" style="padding:8px 14px 14px;display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+
+        <!-- 9. HERO PREMIUM PLANS -->
+        <div class="anc-card" data-pane="premium-plans" hidden>
+          <div class="anc-card-head">
+            <h3 style="margin:0;font-size:15.5px;">Hero · Premium Plans</h3>
+            <div class="anc-filterbar" style="gap:8px;">
+              <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-pp-reset">Restaurar predeterminados</button>
+              <button type="button" class="anc-btn anc-btn-primary anc-btn-small" id="anc-ceo-pp-save">Guardar y publicar</button>
+            </div>
+          </div>
+          <p class="anc-muted anc-small" style="margin:12px 14px 6px;">Edita las 6 marcas destacadas que se muestran en los chips del Hero y en la matriz interactiva <b>ASTRO NOVA / PREMIUM PLANS</b>.</p>
+          <div id="anc-ceo-pp-list" class="anc-ceo-methods-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

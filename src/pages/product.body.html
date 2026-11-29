@@ -1,0 +1,39 @@
+<!-- Página de producto: se rellena por /js/page-product.js desde el slug en la URL -->
+<section class="anc-pp" id="anc-product">
+  <nav class="anc-muted anc-small" aria-label="Migas" style="max-width:1320px;margin:0 auto;padding:0 16px;">
+    <a href="/">Inicio</a> › <a href="/products">Productos</a> › <a id="anc-crumb" href="#">…</a>
+  </nav>
+  <div class="anc-pp-grid" style="padding:0 16px;">
+    <div class="anc-pp-main" id="anc-pp-main">
+      <div class="anc-pp-hero">
+        <span class="anc-pp-icon"><span class="anc-tile-face" id="anc-pp-icon" style="width:60px;height:60px;font-size:46px;">…</span></span>
+        <div class="anc-pp-title">
+          <a class="anc-pp-group" id="anc-pp-group" href="/products">Categoría</a>
+          <h1 id="anc-pp-title">…</h1>
+          <div class="anc-pp-badges" id="anc-pp-badges"></div>
+        </div>
+        <button class="anc-heart anc-quick-heart" id="anc-pp-heart" aria-pressed="false" title="Guardar" style="position:absolute;top:12px;right:12px;width:40px;height:40px;">♥</button>
+      </div>
+      <section class="anc-card anc-pp-about">
+        <h2>Acerca de</h2>
+        <p class="anc-pp-desc" id="anc-pp-desc"></p>
+        <ul class="anc-pp-points" id="anc-pp-points"></ul>
+      </section>
+      <section class="anc-card anc-pp-steps">
+        <h2>Cómo recibirlo</h2>
+        <ol class="anc-how" id="anc-pp-receive"></ol>
+      </section>
+      <section class="anc-card" style="padding:12px 14px">
+        <h2 style="font-size:15.5px;margin-bottom:8px;">Otros productos de esta categoría</h2>
+        <div class="anc-pgrid anc-pp-more-grid" id="anc-pp-similar"></div>
+      </section>
+    </div>
+    <div class="anc-pp-side">
+      <div class="anc-card anc-buybox" id="anc-pp-buybox"></div>
+    </div>
+  </div>
+</section>
+<div class="anc-buybar" id="anc-pp-buybar" hidden>
+  <div class="anc-buybar-text"><b id="anc-pp-bb-name"></b><span id="anc-pp-bb-meta"></span></div>
+  <button class="anc-btn anc-btn-primary" id="anc-pp-bb-buy">Comprar</button>
+</div>

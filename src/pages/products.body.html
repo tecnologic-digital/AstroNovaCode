@@ -1,0 +1,39 @@
+<div class="anc-shop">
+  <section class="anc-catalog" id="buscador" aria-labelledby="anc-cat-title">
+    <div class="anc-cat">
+      <aside class="anc-side-wrap">
+        <div class="anc-cat-head">
+          <span class="anc-kicker">Categorías · <b id="anc-cat-count">11</b></span>
+          <h2 id="anc-cat-title">Todos los productos</h2>
+          <p id="anc-ginfo">Explora el catálogo completo</p>
+        </div>
+        <nav class="anc-side anc-scroll" id="anc-side" aria-label="Categorías"></nav>
+      </aside>
+      <div class="anc-cat-main">
+        <nav class="anc-switch" id="anc-switch" aria-label="Categorías"></nav>
+        <div class="anc-toolbar">
+          <label class="anc-searchbox">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="anc-q" placeholder="Buscar productos… (presiona /)" autocomplete="off" aria-label="Buscar">
+          </label>
+          <label class="anc-toggle"><input type="checkbox" id="anc-stock"><span>Solo en stock</span></label>
+          <label class="anc-toggle"><input type="checkbox" id="anc-shelf-stock"><span>Disponibles</span></label>
+          <label class="anc-sortbox"><span>Orden</span>
+            <select id="anc-sort">
+              <option value="rec">Recomendados</option>
+              <option value="best">Más vendidos</option>
+              <option value="low">Precio: menor a mayor</option>
+              <option value="high">Precio: mayor a menor</option>
+            </select>
+          </label>
+          <div class="anc-seg" role="group" aria-label="Vista">
+            <button type="button" data-view="cards" aria-label="Tarjetas" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></button>
+            <button type="button" data-view="list" aria-label="Lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          </div>
+        </div>
+        <p class="anc-error" id="anc-error" role="alert" hidden></p>
+        <div id="anc-grid" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</div>

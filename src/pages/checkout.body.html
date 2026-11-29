@@ -1,0 +1,87 @@
+<section class="anc-checkout" id="anc-checkout">
+  <div class="anc-cat-head" style="align-items:center;">
+    <span class="anc-kicker">Pago seguro</span>
+    <h2 style="font-family:var(--font-pixel);font-weight:600;font-size:26px;">Completa tu pedido</h2>
+  </div>
+  <ol class="anc-steps-bar" id="anc-steps">
+    <li class="anc-step-done"><span class="anc-step-dot">1</span>Resumen</li>
+    <li class="anc-step-now"><span class="anc-step-dot">2</span>Pago</li>
+    <li><span class="anc-step-dot">3</span>Listo</li>
+  </ol>
+
+  <div class="anc-card" style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;" id="anc-co-body">
+    <p class="anc-error" id="anc-co-err" hidden role="alert"></p>
+
+    <!-- Paso 1: resumen -->
+    <div id="anc-co-summary">
+      <div class="anc-summary" style="display:flex;align-items:center;gap:12px;">
+        <span class="anc-tile-face" id="anc-co-ico"
+          style="width:40px;height:40px;font-size:30px;background:var(--g-0)">…</span>
+        <div style="flex:1;min-width:0;">
+          <b id="anc-co-name">…</b>
+          <div class="anc-muted anc-small" id="anc-co-plan"></div>
+        </div>
+        <div class="anc-qty" id="anc-co-qty"><button data-q="-1" aria-label="Menos">−</button><span
+            class="anc-qty-n">1</span><button data-q="1" aria-label="Más">+</button></div>
+      </div>
+      <dl class="anc-ref" style="margin-top:10px">
+        <div>
+          <dt>Subtotal</dt>
+          <dd id="anc-co-subtotal">–</dd>
+        </div>
+        <div>
+          <dt>Descuento</dt>
+          <dd id="anc-co-disc" class="anc-in">–</dd>
+        </div>
+        <div class="anc-cart-total">
+          <dt>Total</dt>
+          <dd id="anc-co-total">–</dd>
+        </div>
+        <div>
+          <dt>Moneda</dt>
+          <dd><button class="anc-chipbtn" data-cur="PEN">PEN</button> <button class="anc-chipbtn"
+              data-cur="USD">USD</button></dd>
+        </div>
+      </dl>
+      <button class="anc-btn anc-btn-primary anc-btn-wide" id="anc-co-to-pay">Continuar al pago</button>
+    </div>
+
+    <!-- Paso 2: método de pago -->
+    <div id="anc-co-pay" hidden>
+      <div class="anc-pay-head">
+        <h3 style="margin:0;font-size:16px;">Método de pago</h3><span class="anc-pay-amount" id="anc-co-amount"></span>
+      </div>
+      <div class="anc-chips" id="anc-co-methods" role="radiogroup" aria-label="Método de pago"></div>
+      <div id="anc-co-method-detail"></div>
+      <label class="anc-label" style="margin-top:8px;">Tu nombre o WhatsApp (sin registro)
+        <input type="text" id="anc-co-contact" class="anc-ceo-input" placeholder="Ej. Juan Pérez · +51 999 999 999">
+      </label>
+      <div class="anc-timebar" id="anc-co-timebar" hidden><span></span></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+        <button class="anc-btn" id="anc-co-back">Volver</button>
+        <button class="anc-btn anc-btn-primary" id="anc-co-confirm"
+          style="background:#25d366;border-color:#1da851;color:#fff;">💬 Confirmar y enviar por WhatsApp</button>
+      </div>
+      <p class="anc-muted anc-small">Sin registros ni contraseñas: tu pedido se registra y se abre en WhatsApp para
+        atención inmediata.</p>
+    </div>
+
+    <!-- Paso 3: confirmado -->
+    <div id="anc-co-done" hidden class="anc-done">
+      <svg class="anc-done-tick" viewBox="0 0 52 52" aria-hidden="true">
+        <circle cx="26" cy="26" r="24" />
+        <path d="M15 27l7 7 15-15" />
+      </svg>
+      <div class="anc-done-words">
+        <h3 id="anc-co-done-title">Pedido registrado</h3>
+        <p class="anc-muted" id="anc-co-done-sub"></p>
+      </div>
+      <dl class="anc-ref" id="anc-co-receipt" style="align-self:center;width:100%"></dl>
+      <div class="anc-gone-actions">
+        <a class="anc-btn anc-btn-primary" id="anc-co-wsp-btn" href="https://wa.me/" target="_blank" rel="noopener"
+          style="background:#25d366;border-color:#1da851;color:#fff;">💬 Abrir WhatsApp</a>
+        <a class="anc-btn" href="/products">Seguir comprando</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,225 @@
+/* ============================================================================
+   ASTRO NOVA CODE — base.css
+   Reset, tipografía, controles, bloques, keyframes y accesibilidad.
+   Los tokens viven en tokens.css (FASE 3 del sistema de diseño).
+   ============================================================================ */
+
+/* Fuentes propias (OFL, subconjunto Latin), autoalojadas en /assets/fonts para
+   que no falde ni un recurso externo. Pixelify Sans es variable 400–700;
+   Silkscreen, fijas 400/700. Pixelify no dibuja cifras ni "$": esas caen a Inter. */
+@font-face {
+  font-family: 'Pixelify Sans'; font-style: normal; font-weight: 400 700; font-display: block;
+  src: url('/assets/fonts/pixelify-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: 'Silkscreen'; font-style: normal; font-weight: 400; font-display: block;
+  src: url('/assets/fonts/silkscreen-latin-400.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+@font-face {
+  font-family: 'Silkscreen'; font-style: normal; font-weight: 700; font-display: block;
+  src: url('/assets/fonts/silkscreen-latin-700.woff2') format('woff2');
+  unicode-range: U+0000-00FF;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: background-color .25s ease, color .25s ease;
+}
+a { color: var(--accent); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[hidden] { display: none !important; }
+h1, h2 { margin: 0; font-weight: 800; }
+h2 { font-size: 18px; }
+
+/* Halo fijo de fondo: se pinta una sola vez (contain strict), el scroll no
+   la repinta. El vidrio real solo en superficies fijas (header, diálogos). */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; contain: strict;
+  background:
+    radial-gradient(55% 45% at 88% -8%, var(--halo-1), transparent 70%),
+    radial-gradient(45% 40% at -6% 38%, var(--halo-2), transparent 70%),
+    radial-gradient(60% 45% at 40% 112%, var(--halo-3), transparent 70%);
+}
+
+mark { background: var(--tile-hero); color: var(--tile-ink); padding: 0 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Botones ---------- */
+.anc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--control-h); padding: 0 14px 2px; border-radius: var(--radius-control);
+  border: 2px solid var(--line); background: var(--card); color: var(--ink);
+  font-weight: 700; font-size: 14px; line-height: 1; text-decoration: none; cursor: pointer;
+  box-shadow: var(--edge-light), inset 0 -3px 0 rgb(var(--shade) / calc(var(--shade-a) * .8));
+  transition: transform .08s steps(2), filter .15s ease, background-color .15s ease;
+}
+.anc-btn:where(:hover) { background: color-mix(in srgb, var(--ink) 6%, var(--card)); }
+.anc-btn:active { transform: translateY(2px); box-shadow: inset 0 3px 0 rgb(var(--shade) / calc(var(--shade-a) * .8)); }
+.anc-btn:disabled { cursor: progress; opacity: .7; }
+.anc-btn-primary {
+  background: var(--accent); border-color: color-mix(in srgb, var(--accent) 70%, #000); color: var(--on-accent);
+  box-shadow: inset 2px 2px 0 var(--lit), inset 0 -3px 0 var(--dim), 0 6px 18px -8px var(--glow-c);
+}
+.anc-btn-primary:hover { background: color-mix(in srgb, var(--accent) 90%, var(--ink)); }
+.anc-btn-small { min-height: calc(var(--control-h) - 4px); padding: 0 10px; font-size: 12.5px; }
+.anc-btn-wide { width: 100%; min-height: calc(var(--control-h) + 10px); font-size: 15px; }
+.anc-btn-link {
+  display: inline-flex; align-items: center; background: none; border: 0; padding: 0;
+  min-height: var(--control-h); color: var(--accent); font-weight: 700; font-size: 13px; text-decoration: none; cursor: pointer;
+}
+.anc-btn-cta {
+  min-height: calc(var(--control-h) + 12px); padding: 0 22px 3px; font-size: 16px; font-weight: 800;
+  background: var(--brand); border-color: var(--brand-deep); color: var(--on-brand);
+  box-shadow: inset 3px 3px 0 var(--lit), inset 0 -4px 0 var(--brand-deep), 0 6px 18px -8px var(--glow-c);
+}
+.anc-btn-cta:hover { filter: brightness(1.07); }
+.anc-btn-gold {
+  background: var(--gold); border-color: var(--gold-deep); color: var(--on-gold);
+  box-shadow: inset 2px 2px 0 var(--lit), inset 0 -3px 0 var(--gold-deep);
+}
+
+.anc-icon-btn {
+  width: var(--control-h); height: var(--control-h); border-radius: var(--radius-control);
+  border: 2px solid var(--line); background: var(--card); color: var(--ink2);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: var(--edge-light), inset 0 -3px 0 rgb(var(--shade) / calc(var(--shade-a) * .8));
+  transition: background-color .15s ease;
+}
+.anc-icon-btn:active { transform: translateY(2px); }
+.anc-icon-btn:hover { background: color-mix(in srgb, var(--ink) 6%, var(--card)); }
+
+/* ---------- Campos ---------- */
+.anc-field, .anc-searchbox input, .anc-sortbox select {
+  min-height: calc(var(--control-h) + 8px); border-radius: var(--radius-control); border: 2px solid var(--line);
+  background: var(--field); color: var(--ink-s); padding: 0 12px; box-shadow: var(--inset);
+}
+.anc-field { width: 100%; min-height: calc(var(--control-h) + 6px); font-size: 14px; }
+.anc-field:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.anc-field::placeholder { color: var(--ink-s-muted); }
+.anc-label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink2); margin: 0; }
+.anc-check { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; color: var(--ink2); cursor: pointer; }
+.anc-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* ---------- Tarjeta base ---------- */
+.anc-card {
+  background: var(--glass); border: 2px solid var(--line); border-radius: var(--radius-tile);
+  box-shadow: var(--glass-hi), 0 1px 0 var(--block-edge), 0 10px 26px -18px var(--glow-c);
+  color: var(--ink);
+}
+.anc-card-head {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 14px; border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Píldoras de estado ---------- */
+.anc-pill {
+  font-family: var(--font-label); font-size: 10px; font-weight: 800; letter-spacing: .06em;
+  text-transform: uppercase; padding: 4px 7px 3px; border-radius: var(--radius-control); white-space: nowrap;
+}
+.anc-pill-ok { background: var(--tile-good); color: var(--tile-ink); }
+.anc-pill-wait { background: var(--tile-hero); color: var(--tile-ink); }
+.anc-pill-off { background: var(--soft); color: var(--muted); }
+.anc-pill-premium { background: var(--gold); color: var(--on-gold); }
+.anc-pill-offer { background: var(--tile-urgent); color: var(--tile-ink); }
+
+/* ---------- Utilidades de texto ---------- */
+.anc-strong { font-weight: 700; }
+.anc-muted { color: var(--muted); }
+.anc-small { font-size: 12px; }
+.anc-mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
+.anc-red { color: var(--bad); }
+.anc-error { margin: 0; padding: 10px 14px; border-radius: var(--radius-control); background: var(--bad-soft); color: var(--bad); font-weight: 600; }
+.anc-empty { margin: 0; padding: 14px; color: var(--muted); }
+
+/* ---------- Keyframes (nombres ANC; medidas de la auditoría) ---------- */
+@keyframes anc-marquee { to { transform: translateX(-50%); } }
+@keyframes anc-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+@keyframes anc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes anc-rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes anc-shimmer { to { background-position: -150% 0; } }
+@keyframes anc-pop { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+@keyframes anc-slide { from { transform: translateX(32px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes anc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes anc-pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes anc-toast-in { from { opacity: 0; translate: 0 8px; } }
+@keyframes anc-heart-pop { 50% { transform: scale(1.25); } }
+@keyframes anc-draw { to { stroke-dashoffset: 0; } }
+@keyframes anc-pulse-dot { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tile-hero) 45%, transparent); } }
+@keyframes anc-reveal-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.anc-rise { animation: anc-rise .35s ease-out both; }
+/* Skeleton: forma del tile con destello 1.2 s lineal. */
+.anc-skel {
+  min-height: 92px; border-radius: var(--radius-tile);
+  background: linear-gradient(100deg, var(--canvas-up) 40%, color-mix(in srgb, var(--ink-c) 12%, var(--canvas-up)) 50%, var(--canvas-up) 60%) 0 0 / 300% 100%;
+  animation: anc-shimmer 1.2s linear infinite;
+}
+/* Entrada escalonada de tiles y filas (tope 18, 18 ms cada uno, "backwards"). */
+.anc-stagger > * {
+  animation: anc-pop .32s cubic-bezier(.2, .8, .2, 1) backwards;
+  animation-delay: calc(var(--i, 1) * 18ms);
+}
+/* Reveal on scroll (IntersectionObserver añade .anc-in). */
+.anc-reveal { opacity: 0; }
+.anc-reveal.anc-in { animation: anc-reveal-up .5s cubic-bezier(.2, .8, .2, 1) both; }
+
+/* Transiciones de página (solo si el navegador puede). */
+@supports (view-transition-name: root) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+}
+
+/* Respeto absoluto al usuario: sin movimiento y sin transparencia si lo pide. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .anc-reveal { opacity: 1; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-a: 100%; --blur: none; }
+}
+
+/* ---------- Toasts ---------- */
+.anc-toasts {
+  position: fixed; left: 50%; bottom: 24px; translate: -50% 0; z-index: var(--z-toast);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+}
+.anc-toast {
+  max-width: calc(100vw - 32px); padding: 10px 14px 12px; border-radius: var(--radius-control);
+  background: var(--ink-c); color: var(--canvas); font-size: 13px; font-weight: 700;
+  box-shadow: inset 0 -3px 0 var(--dim), 0 5px 0 var(--drop);
+  animation: anc-toast-in .25s steps(3); transition: opacity .3s ease, translate .3s ease; pointer-events: auto;
+}
+.anc-toast-ok { background: var(--go-solid); color: var(--on-bad); }
+.anc-toast-bad { background: var(--bad-solid); color: var(--on-bad); }
+.anc-toast-out { opacity: 0; translate: 0 6px; }
+
+/* ---------- Overlay / drawer / diálogos ---------- */
+.anc-overlay {
+  position: fixed; inset: 0; background: color-mix(in srgb, var(--tile-ink) 55%, transparent);
+  z-index: var(--z-overlay); animation: anc-fade .2s ease-out;
+}
+.anc-drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; width: 100%; max-width: 420px;
+  background: var(--surface); color: var(--ink-s); z-index: var(--z-dialog);
+  overflow-y: auto; box-shadow: -18px 0 48px var(--shadow);
+  display: flex; flex-direction: column; animation: anc-slide .26s cubic-bezier(.2, .8, .2, 1);
+}
+dialog.anc-dialog {
+  padding: 0; border: 0; background: var(--surface); color: var(--ink-s);
+  box-shadow: var(--glass-hi), 0 0 0 1px color-mix(in srgb, var(--primary) 26%, transparent), 0 40px 90px -30px var(--glow-c);
+  --ink: var(--ink-s); --ink2: var(--ink-s); --muted: var(--ink-s-muted);
+  --line: color-mix(in srgb, var(--ink-s) 12%, transparent);
+  --card: var(--surface); --soft: var(--surface-muted); --accent: var(--primary); --on-accent: var(--on-primary);
+  --accent-soft: color-mix(in srgb, var(--primary) 10%, var(--surface));
+}
+dialog.anc-dialog::backdrop { background: color-mix(in srgb, var(--tile-ink) 45%, transparent); backdrop-filter: blur(2px); }
+dialog.anc-dialog[open] { animation: anc-pop-in .22s cubic-bezier(.2, .8, .2, 1); }
+
+/* Scroll fino estilo consola. */
+.anc-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-c) 25%, transparent) transparent; }

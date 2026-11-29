@@ -1,0 +1,75 @@
+<!-- Cinta de anuncios (32 px) -->
+<div class="anc-announce" aria-label="Novedades">
+  <div class="anc-announce-track" id="anc-ribbon">
+    <span class="anc-announce-item"><b>Nuevo</b><span>ChatGPT Plus · Claude Pro · ExpressVPN con entrega inmediata</span></span>
+    <span class="anc-announce-item"><b>Oferta</b><span>VPN 12 meses con hasta 30% de descuento</span></span>
+    <span class="anc-announce-item"><b>Garantía</b><span>Cada producto muestra su garantía y su entrega</span></span>
+    <span class="anc-announce-item"><b>Soporte</b><span>Personas reales en el mismo chat de tus pedidos</span></span>
+    <!-- duplicado para el loop del marquee -->
+    <span class="anc-announce-item"><b>Nuevo</b><span>ChatGPT Plus · Claude Pro · ExpressVPN con entrega inmediata</span></span>
+    <span class="anc-announce-item"><b>Oferta</b><span>VPN 12 meses con hasta 30% de descuento</span></span>
+    <span class="anc-announce-item"><b>Garantía</b><span>Cada producto muestra su garantía y su entrega</span></span>
+    <span class="anc-announce-item"><b>Soporte</b><span>Personas reales en el mismo chat de tus pedidos</span></span>
+  </div>
+</div>
+
+<!-- Header / navbar -->
+<header class="anc-header">
+  <div class="anc-header-in">
+    <a class="anc-brand" href="/">
+      <img class="anc-mark" src="/assets/logo.svg" alt="Astro Nova Code" width="42" height="42">
+      <span class="anc-brand-text"><b>Astro Nova Code</b><small>Suscripciones digitales</small></span>
+    </a>
+    <nav class="anc-nav" aria-label="Principal">
+      <a href="/" data-nav="home">Inicio</a>
+      <a href="/products"><span aria-hidden="true">▦</span> Productos</a>
+      <a href="/best-sellers"><span aria-hidden="true">🏆</span> Más vendidos</a>
+      <a href="/#como-funciona">Cómo funciona</a>
+      <a href="https://wa.me/" target="_blank" rel="noopener" data-wsp-link id="anc-nav-wsp"><span aria-hidden="true">💬</span> Pedidos WSP</a>
+    </nav>
+    <span class="anc-spacer"></span>
+    <div class="anc-head-tools">
+      <button type="button" class="anc-icon-btn" id="anc-find-btn" aria-label="Buscar productos">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button type="button" class="anc-icon-btn anc-theme" id="anc-theme" aria-label="Cambiar a modo Día">
+        <svg class="anc-moon" viewBox="0 0 12 12" aria-hidden="true" hidden><path d="M4 1h4v1H4zM2 2h4v1H2zM1 3h3v1H1zM1 4h2v3H1zM1 7h3v1H1zM2 8h4v1H2zM3 9h7v1H3zM5 10h4v1H5zM9 7h2v2H9z"/></svg>
+        <svg class="anc-sun" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 4h4v4H4zM5 0h2v2H5zM5 10h2v2H5zM0 5h2v2H0zM10 5h2v2h-2zM2 2h1v1H2zM9 2h1v1H9zM2 9h1v1H2zM9 9h1v1H9z"/></svg>
+      </button>
+      <div class="anc-seg" id="anc-currency" role="group" aria-label="Moneda">
+        <button type="button" id="anc-cur-pen" data-cur="PEN" aria-pressed="true">PEN</button>
+        <button type="button" id="anc-cur-usd" data-cur="USD" aria-pressed="false">USD</button>
+      </div>
+      <a class="anc-btn anc-btn-primary" id="anc-header-wsp" data-wsp-link href="https://wa.me/" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button type="button" class="anc-icon-btn anc-menu-btn" id="anc-menu-btn" aria-label="Menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Tab bar móvil -->
+<nav class="anc-tabbar" aria-label="Acceso rápido">
+  <a class="anc-tab" href="/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Inicio</a>
+  <a class="anc-tab" href="/products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Productos</a>
+  <a class="anc-tab" href="/#buscador" id="anc-tab-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Buscar</a>
+  <a class="anc-tab" href="/best-sellers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6m12 5h1.5a2.5 2.5 0 0 0 0-5H18M6 4h12v6a6 6 0 0 1-12 0V4Zm6 12v4m-4 0h8"/></svg>Top</a>
+  <a class="anc-tab" href="https://wa.me/" target="_blank" rel="noopener" data-wsp-link id="anc-tab-wsp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</a>
+</nav>
+
+<!-- Diálogo de vista rápida de producto (plan modal) -->
+<dialog class="anc-quick anc-card" id="anc-quick" aria-label="Vista rápida de producto">
+  <button class="anc-icon-btn anc-quick-close" id="anc-quick-close" aria-label="Cerrar">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <div class="anc-quick-body" id="anc-quick-body"></div>
+</dialog>
+
+<!-- Diálogo de búsqueda instantánea -->
+<dialog class="anc-palette anc-card" id="anc-palette" aria-label="Buscar productos">
+  <div class="anc-pal-bar">
+    <input type="search" id="anc-pal-input" placeholder="Buscar productos… (presiona /)" autocomplete="off" aria-label="Buscar">
+    <kbd>/</kbd>
+  </div>
+  <div class="anc-pal-list" id="anc-pal-list"></div>
+</dialog>

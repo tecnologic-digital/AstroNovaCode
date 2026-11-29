@@ -1,0 +1,45 @@
+<div class="anc-plain">
+  <div class="anc-login-wrap">
+    <a class="anc-brand anc-login-brand" href="/" style="color:var(--ink)">
+      <img class="anc-mark" src="/assets/logo.svg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:var(--radius-tile)">
+      <span class="anc-brand-text"><b>Astro Nova Code</b><small>Suscripciones digitales</small></span>
+    </a>
+    <div class="anc-card anc-login" id="anc-login-card">
+      <h1>Inicia sesión</h1>
+      <p class="anc-muted">Usa tu correo y contraseña para ver tus pedidos, garantías y soporte.</p>
+
+      <a class="anc-login-tile" href="/telegram-login" aria-label="Continuar con Telegram" hidden id="anc-telegram-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>
+      </a>
+      <a class="anc-login-tile anc-login-tile-key" href="/google-login" aria-label="Continuar con Google" hidden id="anc-google-login">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v6h6M12 22V14h6M12 22v-6H6M12 2v6H6"/></svg>
+      </a>
+
+      <div class="anc-login-or">o con correo</div>
+      <form class="anc-authform" id="anc-login-form" novalidate>
+        <p class="anc-error" id="anc-login-err" hidden role="alert"></p>
+        <label>Correo
+          <input type="email" name="email" id="anc-login-email" required autocomplete="email" placeholder="tucorreo@ejemplo.com">
+        </label>
+        <label>Contraseña
+          <div style="display:flex;gap:6px;align-items:center;">
+            <input type="password" name="password" id="anc-login-password" required autocomplete="current-password" style="flex:1">
+            <button type="button" class="anc-pwd-toggle" data-pwd="anc-login-password" aria-label="Mostrar contraseña">Mostrar</button>
+          </div>
+        </label>
+        <div class="anc-authform-row">
+          <label class="anc-check"><input type="checkbox" name="remember" checked> Recordar sesión</label>
+          <a class="anc-btn-link" href="/login?forgot=1">¿Olvidaste tu contraseña?</a>
+        </div>
+        <button class="anc-btn anc-btn-primary anc-btn-wide" type="submit" id="anc-login-submit">Iniciar sesión</button>
+      </form>
+
+      <p class="anc-login-new">¿Aún no tienes cuenta? <a href="/register?next=/" id="anc-goto-register">Regístrate</a></p>
+      <ul class="anc-login-trust">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg>Pagos verificados</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Entrega rápida</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Garantía en cada producto</li>
+      </ul>
+    </div>
+  </div>
+</div>

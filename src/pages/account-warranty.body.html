@@ -1,0 +1,24 @@
+<section class="anc-acct" id="anc-warranty">
+  <aside class="anc-aside">
+    <div class="anc-card anc-who"><span class="anc-ico anc-ico-me">◉</span><div style="min-width:0"><b class="anc-strong" data-who-name>Invitado</b><div class="anc-muted anc-small" data-who-email>Inicia sesión</div></div></div>
+    <nav class="anc-menu" aria-label="Secciones de la cuenta">
+      <div class="anc-menu-label">Compras</div>
+      <a href="/account" data-sec="home"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></span><span class="anc-menu-text">Mi panel</span></a>
+      <a href="/account/orders" data-sec="orders"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2"/></svg></span><span class="anc-menu-text">Mis pedidos</span></a>
+      <a href="/account/warranty" data-sec="warranty" aria-current="page"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/></svg></span><span class="anc-menu-text">Garantías</span></a>
+      <a href="/account/wallet" data-sec="wallet"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/></svg></span><span class="anc-menu-text">Billetera</span></a>
+      <a href="/support" data-sec="support"><span class="anc-mtile"><svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 14a2 2 0 0 0 2 2h1v-5H6a2 2 0 0 0-2 2zM20 14a2 2 0 0 1-2 2h-1v-5h1a2 2 0 0 1 2 2z"/></svg></span><span class="anc-menu-text">Soporte</span></a>
+    </nav>
+  </aside>
+  <div class="anc-content" style="display:flex;flex-direction:column;gap:10px;">
+    <div class="anc-card"><div class="anc-phead"><span class="anc-tag">Compras</span><h1 class="anc-h1" style="font-size:30px;">Garantías</h1><p class="anc-phead-sub">Mientras un pedido cubre su garantía, puedes abrir aquí una solicitud y la tomamos desde ahí.</p></div></div>
+    <div class="anc-card" style="padding:14px;display:flex;flex-direction:column;gap:10px;" id="anc-warranty-form-wrap">
+      <h2 style="font-size:15.5px;margin:0;">Abrir una garantía</h2>
+      <div class="anc-filterbar"><label class="anc-label" style="flex:1;min-width:200px;">Código del pedido<input type="text" id="anc-warranty-code" placeholder="ANC-…" style="min-height:calc(var(--control-h) + 6px);border:2px solid var(--line);border-radius:var(--radius-control);background:var(--field);padding:0 12px;"> </label>
+        <label class="anc-label" style="flex:2;min-width:220px;">Motivo<textarea id="anc-warranty-reason" rows="2" placeholder="¿Qué está fallando?" style="border:2px solid var(--line);border-radius:var(--radius-control);background:var(--field);padding:8px 12px;resize:vertical;"></textarea></label>
+      </div>
+      <button class="anc-btn anc-btn-primary" id="anc-warranty-open" style="align-self:flex-start;">Solicitar garantía</button>
+    </div>
+    <div class="anc-card" style="overflow-x:auto;" id="anc-warranty-body"><p class="anc-empty">Inicia sesión para ver tus solicitudes.</p></div>
+  </div>
+</section>

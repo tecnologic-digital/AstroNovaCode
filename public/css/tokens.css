@@ -1,0 +1,245 @@
+/* ============================================================================
+   ASTRO NOVA CODE — Design tokens (FASE 3)
+   Sistema visual "nova-voxel": bloques, esquinas cortadas, una luz
+   arriba-izquierda, sombras duras y vidrio con resplandor.
+   Todas las medidas provienen de docs/REFERENCE_AUDIT.md.
+   Tema Noche (defecto) y tema Día.
+   ============================================================================ */
+
+:root, :root[data-theme="dark"] {
+  /* Mundo Noche: suelo profundo, tinta crema, rojo-nova para actuar,
+     crema/dorado para elegir, verde solo para "en stock / pagado". */
+  --canvas: #0e0b0b;
+  --canvas-up: #181212;
+  --ink-c: #f7f1e6;
+
+  --surface: #181212;
+  --surface-muted: #221a1a;
+  --surface-hover: #2c2121;
+  --ink-s: #f7f1e6;
+  --ink-s-muted: #c2b4a3;
+
+  --tile-hero: #efd9b6;   /* oro */
+  --tile-good: #5cc98c;   /* esmeralda: stock / pagado */
+  --tile-urgent: #f07a72;/* coral: agotado / urgencia */
+  --tile-ink: #120b0b;
+
+  --good-ink: #6fd69a;
+  --hero-ink: #ecd3ad;
+  --urgent-ink: #ff9a92;
+
+  --primary: #c62f27;
+  --on-primary: #fffaf2;
+  --field: #100c0c;
+  --canvas-accent: #c62f27;
+  --on-canvas-accent: #fffaf2;
+
+  --brand: #a8231c;
+  --brand-deep: #5c0f0f;
+  --on-brand: #fffaf2;
+
+  --go-dot: #4cc982;
+  --bad-dot: #f07a72;
+  --wait-dot: #efd9b6;
+  --bad-solid: #9b1c1c;
+  --go-solid: #1d7f4b;
+  --on-bad: #ffffff;
+
+  --gold: #efd9b6;
+  --gold-deep: #b8956a;
+  --on-gold: #2a0f0f;
+  --gold-ink: #efd9b6;
+  --ruby: #f07a72;
+  --focus: #efd9b6;
+
+  --monolith: #2a0d0d;
+  --monolith-ink: #f7f1e6;
+  --monolith-accent: #efd9b6;
+
+  --red-ink: #f2867d;
+  --block-edge: #050303;
+  --drop: rgb(0 0 0 / .55);
+  --grid: rgb(255 240 220 / .03);
+  --sky: #1c0909;
+  --orb: #f7f1e6;
+  --star-o: 1;
+  --cloud-o: 0;
+  --glow: rgb(198 47 39 / .4);
+
+  --foot: #130d0d;
+  --foot-surface: #0b0707;
+  --foot-ink: #f3ebdf;
+  --foot-muted: #bfb09e;
+  --foot-line: #2e2222;
+
+  --telegram: #1c86c4;
+
+  /* Facetas "gema" de tiles: una por familia de producto (4 hue + estados). */
+  --g-0: #2b6a4b; --g-0l: #4a3426; --g-0r: #37261b;
+  --g-1: #565e72; --g-1l: #434a5b;  --g-1r: #323846;
+  --g-2: #5a3f27; --g-2l: #45301d;  --g-2r: #3a2718;
+  --g-3: #22603f; --g-3l: #1b4d33;  --g-3r: #143a27;
+  --g-4: #ffd768; --g-4l: #e2b03c;  --g-4r: #b98620;
+  --g-5: #63f2a9; --g-5l: #31cf80;  --g-5r: #1f9b5d;
+  --g-6: #95f1ff; --g-6l: #52d3e6;  --g-6r: #2ba5b9;
+  --tint-amethyst: #c9b2ff;
+  --tint-copper: #ffb08a;
+  --tint-rose: #ff9e9e;
+
+  --shade: 0 0 0;
+  --shade-a: .45;
+  --hi: rgb(255 255 255 / .07);
+  color-scheme: dark;
+}
+
+/* Mundo Día: suelo crema, tinta oscura, rojo oscuro para actuar. */
+:root[data-theme="light"] {
+  --canvas: #f7f1e6;
+  --canvas-up: #fffaf2;
+  --ink-c: #1a1212;
+  --surface: #fffaf2;
+  --surface-muted: #f1e8da;
+  --surface-hover: #e9dcc8;
+  --ink-s: #1a1212;
+  --ink-s-muted: #5e4f45;
+  --tile-hero: #f2dcb8;
+  --tile-good: #a8dcb6;
+  --tile-urgent: #f4aaa2;
+  --tile-ink: #1a1212;
+  --good-ink: #1e6b3a;
+  --hero-ink: #7a4b12;
+  --urgent-ink: #9b1c1c;
+  --primary: #8b1a1a;
+  --field: #fffdf8;
+  --canvas-accent: #8b1a1a;
+  --on-canvas-accent: #fffaf2;
+  --brand: #8b1a1a;
+  --go-dot: #2f9a55;
+  --bad-dot: #c0392b;
+  --wait-dot: #b8862e;
+  --bad-solid: #8b1a1a;
+  --go-solid: #1e6b3a;
+  --gold: #f2dcb8;
+  --gold-deep: #b8925a;
+  --on-gold: #2a1010;
+  --gold-ink: #7a4b12;
+  --ruby: #9b1c1c;
+  --focus: #8b1a1a;
+  --monolith: #1a1212;
+  --monolith-ink: #f7f1e6;
+  --monolith-accent: #f2dcb8;
+  --red-ink: #8b1a1a;
+  --block-edge: #d9cbb4;
+  --drop: rgb(60 30 20 / .18);
+  --grid: rgb(90 40 30 / .06);
+  --sky: #f2dcb8;
+  --orb: #8b1a1a;
+  --star-o: 0;
+  --cloud-o: 1;
+  --glow: rgb(255 255 255 / 0);
+  --foot: #1a1212;
+  --foot-surface: #120c0c;
+  --foot-ink: #f7f1e6;
+  --foot-muted: #c9b9a6;
+  --foot-line: #3a2a2a;
+  --g-0: #5fc04b; --g-0l: #8d5c3c; --g-0r: #6e4429;
+  --g-1: #a8b0bc; --g-1l: #8c94a1; --g-1r: #707885;
+  --g-2: #9c6c3f; --g-2l: #7d532f; --g-2r: #6a4527;
+  --g-3: #43a84f; --g-3l: #358a40; --g-3r: #2a6e33;
+  --g-4: #ffd65c; --g-4l: #f0b630; --g-4r: #c98d16;
+  --g-5: #5fe3a0; --g-5l: #2fbf78; --g-5r: #1f8f58;
+  --g-6: #9af0ff; --g-6l: #55d0e3; --g-6r: #2ea4b8;
+  --shade: 40 70 110;
+  --shade-a: .18;
+  --hi: rgb(255 255 255 / .9);
+  color-scheme: light;
+}
+
+/* Roles sobre el lienzo (la página misma). */
+:root {
+  --bg: var(--canvas);
+  --card: var(--canvas-up);
+  --ink: var(--ink-c);
+  --ink2: var(--ink-c);
+  --muted: color-mix(in srgb, var(--ink-c) 72%, transparent);
+  --line: color-mix(in srgb, var(--ink-c) 12%, transparent);
+  --soft: var(--canvas-up);
+  --accent: var(--canvas-accent);
+  --on-accent: var(--on-canvas-accent);
+  --accent-soft: color-mix(in srgb, var(--ink-c) 14%, transparent);
+  --go: var(--good-ink);
+  --bad: var(--urgent-ink);
+  --bad-soft: color-mix(in srgb, var(--tile-urgent) 24%, var(--surface));
+  --shadow: rgb(var(--shade) / var(--shade-a));
+
+  /* Esquinas: cuadradas por defecto; escalón pixel si el navegador puede. */
+  --radius-control: 0px;
+  --radius-tile: 0px;
+
+  /* Luz única arriba-izquierda: arista iluminada + banda inferior dura. */
+  --lit: rgb(255 255 255 / .28);
+  --dim: rgb(0 0 0 / .26);
+  --edge-light: inset 2px 2px 0 var(--hi);
+  --raise: var(--edge-light), inset 0 -4px 0 var(--block-edge), 0 4px 0 var(--drop);
+  --carve: inset 0 3px 0 rgb(var(--shade) / calc(var(--shade-a) * .7)), inset 0 0 0 2px var(--line);
+  --inset: inset 0 3px 0 rgb(var(--shade) / calc(var(--shade-a) * .7));
+  --pop: var(--edge-light), inset 0 -5px 0 var(--block-edge), 0 8px 0 var(--drop);
+
+  /* Tipografía: pixel (títulos ≥20px), sign (16px mayúsculas), label/base Inter. */
+  --font-pixel: 'Pixelify Sans', 'Inter', system-ui, sans-serif;
+  --font-sign: 'Silkscreen', ui-monospace, monospace;
+  --font-label: 'Inter', system-ui, sans-serif;
+
+  --control-h: 34px;
+  --glass-a: 78%;
+  --glass-hi: inset 0 1px 0 rgb(255 240 225 / .09);
+  --glow-c: rgb(198 47 39 / .42);
+  --band-black: #0e0909;
+  --halo-1: color-mix(in srgb, var(--primary) 34%, transparent);
+  --halo-2: color-mix(in srgb, var(--brand-deep) 55%, transparent);
+  --halo-3: rgb(0 0 0 / .5);
+  --blur: blur(14px) saturate(1.35);
+  --band: linear-gradient(120deg, var(--brand) 0%, var(--brand-deep) 60%, var(--band-black) 100%);
+  --glass: color-mix(in srgb, var(--surface) var(--glass-a), transparent);
+}
+:root[data-theme="light"] {
+  --glass-a: 74%;
+  --glass-hi: inset 0 1px 0 rgb(255 255 255 / .9);
+  --glow-c: rgb(139 26 26 / .22);
+  --band-black: #1a1212;
+  --halo-1: color-mix(in srgb, var(--primary) 13%, transparent);
+  --halo-2: color-mix(in srgb, var(--primary) 7%, transparent);
+  --halo-3: rgb(26 18 18 / .07);
+}
+@media (pointer: coarse) { :root { --control-h: 44px; } }
+@supports (corner-shape: notch) {
+  :root { --radius-control: 3px; --radius-tile: 6px; }
+  * { corner-shape: notch; }
+}
+
+/* Roles sobre una superficie (tarjetas, drawer, diálogos). */
+.anc-card, .anc-drawer, .anc-quick, .anc-palette {
+  --card: var(--surface);
+  --ink: var(--ink-s);
+  --ink2: color-mix(in srgb, var(--ink-s) 84%, var(--surface));
+  --muted: var(--ink-s-muted);
+  --line: color-mix(in srgb, var(--ink-s) 15%, var(--surface));
+  --soft: var(--surface-muted);
+  --accent: var(--primary);
+  --on-accent: var(--on-primary);
+  --accent-soft: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  color: var(--ink);
+}
+
+/* Capas z (documento de diseño):
+   ribbon 5 · header 20 · float 40 · buybar 45 · tabbar 46 · overlay 50 · drawer/diálogos 60 · toasts 90 */
+:root {
+  --z-ribbon: 5;
+  --z-header: 20;
+  --z-float: 40;
+  --z-buybar: 45;
+  --z-tabbar: 46;
+  --z-overlay: 50;
+  --z-dialog: 60;
+  --z-toast: 90;
+}
