@@ -490,6 +490,21 @@ function apiAdmin(req, res) {
     }).catch(() => sendJSON(res, 400, { error: 'Solicitud inválida' }));
     return;
   }
+  if (req.method === 'POST' && req.url === '/api/admin/products/delete-bulk') {
+    readBody(req).then((b) => {
+      const slugs = b && b.all
+        ? catalogData().products.map((x) => x.slug)
+        : (Array.isArray(b && b.slugs) ? b.slugs.map((s) => String(s || '').trim()).filter(Boolean) : []);
+      if (!slugs.length) return sendJSON(res, 400, { error: 'Selecciona al menos un producto para eliminar' });
+      const delSet = new Set(slugs);
+      db.overrides.products = (db.overrides.products || []).filter((e) => !delSet.has(e.slug));
+      for (const s of delSet) db.overrides.products.push({ slug: s, __deleted: true, published: false });
+      persist();
+      const c = catalogData();
+      sendJSON(res, 200, { ok: true, removed: delSet.size, products: c.products.length });
+    }).catch(() => sendJSON(res, 400, { error: 'Solicitud inválida' }));
+    return;
+  }
   if (req.method === 'DELETE') {
     const m = req.url.match(/^\/api\/admin\/products\/([\w-]+)$/);
     if (m) {

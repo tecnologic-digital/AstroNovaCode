@@ -634,15 +634,37 @@
     return c ? c.name : id;
   }
 
+  var selectedProdSlugs = {};
+
+  function getFilteredProducts() {
+    var q = ($('#anc-ceo-prod-q') ? $('#anc-ceo-prod-q').value : '').trim().toLowerCase();
+    return ceoState.products.filter(function (p) {
+      return !q || p.name.toLowerCase().indexOf(q) >= 0 || p.slug.toLowerCase().indexOf(q) >= 0 || catName(p.category).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function syncProdSelectionUI(list) {
+    var visible = list || getFilteredProducts();
+    var allBtn = $('#anc-ceo-prod-select-all');
+    var delBtn = $('#anc-ceo-delete-products');
+    var selectedCount = Object.keys(selectedProdSlugs).filter(function (s) { return selectedProdSlugs[s]; }).length;
+    if (allBtn) {
+      allBtn.checked = visible.length > 0 && visible.every(function (p) { return !!selectedProdSlugs[p.slug]; });
+    }
+    if (delBtn) {
+      if (!selectedCount) delBtn.textContent = '🗑 Eliminar';
+      else if (ceoState.products.length > 0 && selectedCount >= ceoState.products.length) delBtn.textContent = '🗑 Eliminar todos (' + selectedCount + ')';
+      else delBtn.textContent = '🗑 Eliminar (' + selectedCount + ')';
+    }
+  }
+
   function renderProductsTable() {
     var tb = $('#anc-ceo-product-table tbody');
     if (!tb) return;
-    var q = ($('#anc-ceo-prod-q') ? $('#anc-ceo-prod-q').value : '').trim().toLowerCase();
-    var list = ceoState.products.filter(function (p) {
-      return !q || p.name.toLowerCase().indexOf(q) >= 0 || p.slug.toLowerCase().indexOf(q) >= 0 || catName(p.category).toLowerCase().indexOf(q) >= 0;
-    });
+    var list = getFilteredProducts();
     if (!list.length) {
-      tb.innerHTML = '<tr><td colspan="6" class="anc-empty">Sin productos que coincidan.</td></tr>';
+      tb.innerHTML = '<tr><td colspan="7" class="anc-empty">Sin productos que coincidan.</td></tr>';
+      syncProdSelectionUI(list);
       return;
     }
     tb.innerHTML = list.map(function (p) {
@@ -650,16 +672,19 @@
       var pillCls = p.status === 'available' ? 'ok' : p.status === 'hidden' ? 'off' : 'wait';
       var pillTxt = p.status === 'available' ? 'Publicado' : p.status === 'hidden' ? 'Despublicado' : p.status === 'outofstock' ? 'Agotado' : 'A pedido';
       var isOn = p.status !== 'hidden';
+      var checked = selectedProdSlugs[p.slug] ? ' checked' : '';
       var thumb = p.image
         ? '<img src="' + esc(p.image) + '" alt="" style="width:28px;height:28px;object-fit:cover;border-radius:4px;flex:none;">'
         : '<span style="font-size:18px;width:28px;text-align:center;flex:none;">' + esc(p.icon || '📦') + '</span>';
-      return '<tr><td><div style="display:flex;align-items:center;gap:8px;">' + thumb + '<div><b>' + esc(p.name) + '</b><div class="anc-muted anc-small">' + esc(p.slug) + '</div></div></div></td>' +
+      return '<tr><td style="text-align:center;"><input type="checkbox" class="anc-ceo-prod-chk" data-slug="' + esc(p.slug) + '"' + checked + ' aria-label="Seleccionar ' + esc(p.name) + '"></td>' +
+        '<td><div style="display:flex;align-items:center;gap:8px;">' + thumb + '<div><b>' + esc(p.name) + '</b><div class="anc-muted anc-small">' + esc(p.slug) + '</div></div></div></td>' +
         '<td>' + esc(catName(p.category)) + '</td>' +
         '<td><span class="anc-pill anc-pill-' + pillCls + '">' + pillTxt + '</span></td>' +
         '<td>' + (p.stock != null ? p.stock : 0) + '</td><td>S/ ' + base.pricePEN + '</td>' +
         '<td style="text-align:right;white-space:nowrap"><button type="button" class="anc-chipbtn" data-edit="' + esc(p.slug) + '">Editar</button> ' +
         '<button type="button" class="anc-chipbtn" data-pub="' + esc(p.slug) + '" data-on="' + isOn + '">' + (isOn ? 'Despublicar' : 'Publicar') + '</button></td></tr>';
     }).join('');
+    syncProdSelectionUI(list);
   }
 
   function loadProducts() {
@@ -678,8 +703,48 @@
   function bindCEOProducts() {
     var q = $('#anc-ceo-prod-q');
     if (q) q.addEventListener('input', renderProductsTable);
+    var allChk = $('#anc-ceo-prod-select-all');
+    if (allChk) {
+      allChk.addEventListener('change', function () {
+        var visible = getFilteredProducts();
+        for (var i = 0; i < visible.length; i++) {
+          if (allChk.checked) selectedProdSlugs[visible[i].slug] = true;
+          else delete selectedProdSlugs[visible[i].slug];
+        }
+        renderProductsTable();
+      });
+    }
+    var delProdsBtn = $('#anc-ceo-delete-products');
+    if (delProdsBtn) {
+      delProdsBtn.addEventListener('click', function () {
+        var slugs = Object.keys(selectedProdSlugs).filter(function (s) { return selectedProdSlugs[s]; });
+        if (!slugs.length) {
+          API.toast('Marca uno o más productos (o la casilla superior para seleccionar todos).', 'bad');
+          return;
+        }
+        var isAll = ceoState.products.length > 0 && slugs.length >= ceoState.products.length;
+        var msg = isAll
+          ? '¿Eliminar TODOS los productos del catálogo (' + slugs.length + ')? Esta acción no se puede deshacer.'
+          : '¿Eliminar los ' + slugs.length + ' producto(s) seleccionado(s) del catálogo?';
+        if (!confirm(msg)) return;
+        j('/api/admin/products/delete-bulk', { method: 'POST', body: JSON.stringify(isAll ? { all: true } : { slugs: slugs }) }).then(function (r) {
+          if (!r.ok) { API.toast(r.data.error || 'Error al eliminar', 'bad'); return; }
+          selectedProdSlugs = {};
+          API.toast('Se eliminaron ' + (r.data.removed || slugs.length) + ' producto(s).', 'ok');
+          loadProducts(); loadOverview();
+        });
+      });
+    }
     var tb = $('#anc-ceo-product-table tbody');
     if (tb) {
+      tb.addEventListener('change', function (e) {
+        var chk = e.target.closest('.anc-ceo-prod-chk');
+        if (!chk) return;
+        var slug = chk.getAttribute('data-slug');
+        if (chk.checked) selectedProdSlugs[slug] = true;
+        else delete selectedProdSlugs[slug];
+        syncProdSelectionUI();
+      });
       tb.addEventListener('click', function (e) {
         var ed = e.target.closest('[data-edit]');
         if (ed) { openEditor(ed.getAttribute('data-edit')); return; }

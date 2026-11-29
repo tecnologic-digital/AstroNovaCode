@@ -51,11 +51,12 @@
           </div>
           <div style="overflow-x:auto;">
             <table class="anc-ceo-grid-table" id="anc-ceo-product-table">
-              <thead><tr><th>Producto</th><th>Categoría</th><th>Estado</th><th>Stock</th><th>Precio base</th><th style="text-align:right;">Acciones</th></tr></thead>
+              <thead><tr><th style="width:34px;text-align:center;"><input type="checkbox" id="anc-ceo-prod-select-all" title="Seleccionar todos" aria-label="Seleccionar todos"></th><th>Producto</th><th>Categoría</th><th>Estado</th><th>Stock</th><th>Precio base</th><th style="text-align:right;">Acciones</th></tr></thead>
               <tbody></tbody>
             </table>
           </div>
           <div class="anc-filterbar" style="justify-content:flex-end;gap:10px;padding:12px 14px;border-top:1px solid var(--line);">
+            <button type="button" class="anc-btn anc-btn-small" id="anc-ceo-delete-products" style="border-color:rgba(244,63,94,.45);color:#fda4af;">🗑 Eliminar</button>
             <label class="anc-btn anc-btn-small" style="cursor:pointer;margin:0;">
               📥 Importar .json
               <input type="file" id="anc-ceo-import-json" accept=".json,application/json" hidden>

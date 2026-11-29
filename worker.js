@@ -300,6 +300,20 @@ export default {
           return json({ ok: true, product: updated, published: updated ? updated.status !== 'hidden' : true });
         }
 
+        if (p === '/api/admin/products/delete-bulk' && method === 'POST') {
+          const b = await readJson(request);
+          const slugs = b && b.all
+            ? mergeCatalog(overrides).products.map((x) => x.slug)
+            : (Array.isArray(b && b.slugs) ? b.slugs.map((s) => String(s || '').trim()).filter(Boolean) : []);
+          if (!slugs.length) return json({ error: 'Selecciona al menos un producto para eliminar' }, 400);
+          const delSet = new Set(slugs);
+          overrides.products = (overrides.products || []).filter((e) => !delSet.has(e.slug));
+          for (const s of delSet) overrides.products.push({ slug: s, __deleted: true, published: false });
+          await putKV(env, 'overrides', overrides);
+          const c = mergeCatalog(overrides);
+          return json({ ok: true, removed: delSet.size, products: c.products.length });
+        }
+
         const delProd = p.match(/^\/api\/admin\/products\/([\w-]+)$/);
         if (delProd && method === 'DELETE') {
           overrides.products = (overrides.products || []).filter((e) => e.slug !== delProd[1]);
