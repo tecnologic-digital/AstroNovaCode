@@ -721,10 +721,13 @@
         reader.onload = function (ev) {
           var parsed;
           try { parsed = JSON.parse(ev.target.result); } catch (e) { API.toast('El archivo no es un JSON válido.', 'bad'); return; }
-          if (!confirm('¿Importar "' + f.name + '" y aplicar los cambios al catálogo y configuración?')) return;
+          if (!confirm('¿Importar "' + f.name + '"?\n\nNo se borrará ningún producto existente; solo se agregarán los nuevos y se actualizarán los que coincidan.')) return;
           j('/api/admin/import-json', { method: 'POST', body: JSON.stringify(parsed) }).then(function (r) {
             if (!r.ok) { API.toast(r.data.error || 'Error al importar', 'bad'); return; }
-            API.toast('JSON importado (' + (r.data.products || 0) + ' productos).', 'ok');
+            var msg = 'JSON importado sin borrar existentes';
+            if (r.data.added !== undefined) msg += ': ' + r.data.added + ' nuevos, ' + (r.data.updated || 0) + ' actualizados';
+            msg += ' (Total: ' + (r.data.products || 0) + ' productos).';
+            API.toast(msg, 'ok');
             loadOverview(); loadProducts(); loadCategories(); loadPayments(); loadBanners(); loadPremiumPlans();
           });
         };

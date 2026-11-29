@@ -438,28 +438,54 @@ export default {
         if (p === '/api/admin/import-json' && method === 'POST') {
           const b = await readJson(request);
           if (!b) return json({ error: 'JSON inválido' }, 400);
+          let added = 0;
+          let updated = 0;
+          const beforeSlugs = new Set(mergeCatalog(overrides).products.map((x) => x.slug));
+          const importProd = (pr) => {
+            if (!pr || typeof pr !== 'object') return;
+            const slug = String(pr.slug || pr.name || '').trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+            if (!slug) return;
+            const clean = { ...pr, slug };
+            delete clean.__deleted;
+            if (beforeSlugs.has(slug)) updated += 1;
+            else { added += 1; beforeSlugs.add(slug); }
+            overrides.products = mergeItem(overrides.products, 'slug', slug, clean);
+          };
           if (Array.isArray(b)) {
-            for (const pr of b) { if (pr && pr.slug) overrides.products = mergeItem(overrides.products, 'slug', String(pr.slug).trim().toLowerCase(), pr); }
+            for (const pr of b) importProd(pr);
           } else if (typeof b === 'object') {
             const src = (b.overrides && typeof b.overrides === 'object') ? b.overrides : b;
-            if (Array.isArray(src.products)) {
-              for (const pr of src.products) { if (pr && pr.slug) overrides.products = mergeItem(overrides.products, 'slug', String(pr.slug).trim().toLowerCase(), pr); }
+            const prodList = Array.isArray(src.products) ? src.products : (Array.isArray(src.items) ? src.items : null);
+            if (prodList) {
+              for (const pr of prodList) importProd(pr);
+            } else if (src.slug || src.name) {
+              importProd(src);
             }
             if (Array.isArray(src.categories)) {
-              for (const c of src.categories) { if (c && c.id) overrides.categories = mergeItem(overrides.categories, 'id', String(c.id).trim().toLowerCase(), c); }
+              for (const c of src.categories) {
+                if (!c || !c.id) continue;
+                const cleanC = { ...c };
+                delete cleanC.__deleted;
+                overrides.categories = mergeItem(overrides.categories, 'id', String(c.id).trim().toLowerCase(), cleanC);
+              }
             }
             if (Array.isArray(src.paymentMethods)) {
-              for (const pm of src.paymentMethods) { if (pm && pm.id) overrides.paymentMethods = mergeItem(overrides.paymentMethods, 'id', String(pm.id).trim().toLowerCase(), pm); }
+              for (const pm of src.paymentMethods) {
+                if (!pm || !pm.id) continue;
+                const cleanPm = { ...pm };
+                delete cleanPm.__deleted;
+                overrides.paymentMethods = mergeItem(overrides.paymentMethods, 'id', String(pm.id).trim().toLowerCase(), cleanPm);
+              }
             }
-            if (Array.isArray(src.banners)) overrides.banners = src.banners;
-            if (Array.isArray(src.premiumPlans)) overrides.premiumPlans = src.premiumPlans.slice(0, 6);
-            if (src.whatsapp !== undefined) overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
+            if (Array.isArray(src.banners) && src.banners.length) overrides.banners = src.banners;
+            if (Array.isArray(src.premiumPlans) && src.premiumPlans.length) overrides.premiumPlans = src.premiumPlans.slice(0, 6);
+            if (src.whatsapp !== undefined && String(src.whatsapp).trim()) overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
           } else {
             return json({ error: 'Formato JSON no válido' }, 400);
           }
           await putKV(env, 'overrides', overrides);
           const c = mergeCatalog(overrides);
-          return json({ ok: true, products: c.products.length, categories: c.categories.length });
+          return json({ ok: true, added, updated, products: c.products.length, categories: c.categories.length });
         }
 
         if (p === '/api/admin/warranty' && method === 'GET') return json({ claims: warranty });

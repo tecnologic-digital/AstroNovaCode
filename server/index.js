@@ -717,28 +717,54 @@ function apiAdmin(req, res) {
   }
   if (req.method === 'POST' && req.url === '/api/admin/import-json') {
     readBody(req).then((b) => {
+      let added = 0;
+      let updated = 0;
+      const beforeSlugs = new Set(catalogData().products.map((x) => x.slug));
+      const importProd = (p) => {
+        if (!p || typeof p !== 'object') return;
+        const slug = String(p.slug || p.name || '').trim().toLowerCase().replace(/[^a-z0-9-_]+/g, '-').replace(/^-+|-+$/g, '');
+        if (!slug) return;
+        const clean = { ...p, slug };
+        delete clean.__deleted;
+        if (beforeSlugs.has(slug)) updated += 1;
+        else { added += 1; beforeSlugs.add(slug); }
+        db.overrides.products = mergeProduct(db.overrides, slug, clean);
+      };
       if (Array.isArray(b)) {
-        for (const p of b) { if (p && p.slug) db.overrides.products = mergeProduct(db.overrides, String(p.slug).trim().toLowerCase(), p); }
+        for (const p of b) importProd(p);
       } else if (b && typeof b === 'object') {
         const src = (b.overrides && typeof b.overrides === 'object') ? b.overrides : b;
-        if (Array.isArray(src.products)) {
-          for (const p of src.products) { if (p && p.slug) db.overrides.products = mergeProduct(db.overrides, String(p.slug).trim().toLowerCase(), p); }
+        const prodList = Array.isArray(src.products) ? src.products : (Array.isArray(src.items) ? src.items : null);
+        if (prodList) {
+          for (const p of prodList) importProd(p);
+        } else if (src.slug || src.name) {
+          importProd(src);
         }
         if (Array.isArray(src.categories)) {
-          for (const c of src.categories) { if (c && c.id) db.overrides.categories = mergeCategory(db.overrides, String(c.id).trim().toLowerCase(), c); }
+          for (const c of src.categories) {
+            if (!c || !c.id) continue;
+            const cleanC = { ...c };
+            delete cleanC.__deleted;
+            db.overrides.categories = mergeCategory(db.overrides, String(c.id).trim().toLowerCase(), cleanC);
+          }
         }
         if (Array.isArray(src.paymentMethods)) {
-          for (const pm of src.paymentMethods) { if (pm && pm.id) db.overrides.paymentMethods = mergePaymentMethod(db.overrides, String(pm.id).trim().toLowerCase(), pm); }
+          for (const pm of src.paymentMethods) {
+            if (!pm || !pm.id) continue;
+            const cleanPm = { ...pm };
+            delete cleanPm.__deleted;
+            db.overrides.paymentMethods = mergePaymentMethod(db.overrides, String(pm.id).trim().toLowerCase(), cleanPm);
+          }
         }
-        if (Array.isArray(src.banners)) db.overrides.banners = src.banners;
-        if (Array.isArray(src.premiumPlans)) db.overrides.premiumPlans = src.premiumPlans.slice(0, 6);
-        if (src.whatsapp !== undefined) db.overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
+        if (Array.isArray(src.banners) && src.banners.length) db.overrides.banners = src.banners;
+        if (Array.isArray(src.premiumPlans) && src.premiumPlans.length) db.overrides.premiumPlans = src.premiumPlans.slice(0, 6);
+        if (src.whatsapp !== undefined && String(src.whatsapp).trim()) db.overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
       } else {
         return sendJSON(res, 400, { error: 'Formato JSON no válido' });
       }
       persist();
       const c = catalogData();
-      sendJSON(res, 200, { ok: true, products: c.products.length, categories: c.categories.length });
+      sendJSON(res, 200, { ok: true, added, updated, products: c.products.length, categories: c.categories.length });
     }).catch(() => sendJSON(res, 400, { error: 'JSON inválido' }));
     return;
   }
