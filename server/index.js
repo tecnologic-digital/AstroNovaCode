@@ -706,6 +706,42 @@ function apiAdmin(req, res) {
     }).catch(() => sendJSON(res, 400, { error: 'Solicitud inválida' }));
     return;
   }
+  if (req.method === 'GET' && req.url === '/api/admin/export-json') {
+    const c = catalogData();
+    return sendJSON(res, 200, {
+      exportedAt: new Date().toISOString(),
+      overrides: db.overrides,
+      categories: c.categories,
+      products: c.products
+    });
+  }
+  if (req.method === 'POST' && req.url === '/api/admin/import-json') {
+    readBody(req).then((b) => {
+      if (Array.isArray(b)) {
+        for (const p of b) { if (p && p.slug) db.overrides.products = mergeProduct(db.overrides, String(p.slug).trim().toLowerCase(), p); }
+      } else if (b && typeof b === 'object') {
+        const src = (b.overrides && typeof b.overrides === 'object') ? b.overrides : b;
+        if (Array.isArray(src.products)) {
+          for (const p of src.products) { if (p && p.slug) db.overrides.products = mergeProduct(db.overrides, String(p.slug).trim().toLowerCase(), p); }
+        }
+        if (Array.isArray(src.categories)) {
+          for (const c of src.categories) { if (c && c.id) db.overrides.categories = mergeCategory(db.overrides, String(c.id).trim().toLowerCase(), c); }
+        }
+        if (Array.isArray(src.paymentMethods)) {
+          for (const pm of src.paymentMethods) { if (pm && pm.id) db.overrides.paymentMethods = mergePaymentMethod(db.overrides, String(pm.id).trim().toLowerCase(), pm); }
+        }
+        if (Array.isArray(src.banners)) db.overrides.banners = src.banners;
+        if (Array.isArray(src.premiumPlans)) db.overrides.premiumPlans = src.premiumPlans.slice(0, 6);
+        if (src.whatsapp !== undefined) db.overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
+      } else {
+        return sendJSON(res, 400, { error: 'Formato JSON no válido' });
+      }
+      persist();
+      const c = catalogData();
+      sendJSON(res, 200, { ok: true, products: c.products.length, categories: c.categories.length });
+    }).catch(() => sendJSON(res, 400, { error: 'JSON inválido' }));
+    return;
+  }
   if (req.method === 'GET' && req.url === '/api/admin/warranty') {
     const claims = db.warranty.map((w) => {
       const ord = db.orders.find((o) => o.code === w.orderCode);

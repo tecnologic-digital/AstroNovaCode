@@ -696,6 +696,42 @@
         }
       });
     }
+    var expBtn = $('#anc-ceo-export-json');
+    if (expBtn) {
+      expBtn.addEventListener('click', function () {
+        j('/api/admin/export-json').then(function (r) {
+          if (!r.ok) { API.toast(r.data.error || 'Error al exportar', 'bad'); return; }
+          var blob = new Blob([JSON.stringify(r.data, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'astro-nova-code-' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 200);
+          API.toast('JSON exportado correctamente.', 'ok');
+        });
+      });
+    }
+    var impIn = $('#anc-ceo-import-json');
+    if (impIn) {
+      impIn.addEventListener('change', function () {
+        var f = impIn.files && impIn.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var parsed;
+          try { parsed = JSON.parse(ev.target.result); } catch (e) { API.toast('El archivo no es un JSON válido.', 'bad'); return; }
+          if (!confirm('¿Importar "' + f.name + '" y aplicar los cambios al catálogo y configuración?')) return;
+          j('/api/admin/import-json', { method: 'POST', body: JSON.stringify(parsed) }).then(function (r) {
+            if (!r.ok) { API.toast(r.data.error || 'Error al importar', 'bad'); return; }
+            API.toast('JSON importado (' + (r.data.products || 0) + ' productos).', 'ok');
+            loadOverview(); loadProducts(); loadCategories(); loadPayments(); loadBanners(); loadPremiumPlans();
+          });
+        };
+        reader.readAsText(f);
+        impIn.value = '';
+      });
+    }
   }
 
   async function openEditor(slug) {

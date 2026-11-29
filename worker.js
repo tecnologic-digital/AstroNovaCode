@@ -425,6 +425,43 @@ export default {
           return json({ ok: true, items: overrides.premiumPlans });
         }
 
+        if (p === '/api/admin/export-json' && method === 'GET') {
+          const c = mergeCatalog(overrides);
+          return json({
+            exportedAt: new Date().toISOString(),
+            overrides,
+            categories: c.categories,
+            products: c.products
+          });
+        }
+
+        if (p === '/api/admin/import-json' && method === 'POST') {
+          const b = await readJson(request);
+          if (!b) return json({ error: 'JSON inválido' }, 400);
+          if (Array.isArray(b)) {
+            for (const pr of b) { if (pr && pr.slug) overrides.products = mergeItem(overrides.products, 'slug', String(pr.slug).trim().toLowerCase(), pr); }
+          } else if (typeof b === 'object') {
+            const src = (b.overrides && typeof b.overrides === 'object') ? b.overrides : b;
+            if (Array.isArray(src.products)) {
+              for (const pr of src.products) { if (pr && pr.slug) overrides.products = mergeItem(overrides.products, 'slug', String(pr.slug).trim().toLowerCase(), pr); }
+            }
+            if (Array.isArray(src.categories)) {
+              for (const c of src.categories) { if (c && c.id) overrides.categories = mergeItem(overrides.categories, 'id', String(c.id).trim().toLowerCase(), c); }
+            }
+            if (Array.isArray(src.paymentMethods)) {
+              for (const pm of src.paymentMethods) { if (pm && pm.id) overrides.paymentMethods = mergeItem(overrides.paymentMethods, 'id', String(pm.id).trim().toLowerCase(), pm); }
+            }
+            if (Array.isArray(src.banners)) overrides.banners = src.banners;
+            if (Array.isArray(src.premiumPlans)) overrides.premiumPlans = src.premiumPlans.slice(0, 6);
+            if (src.whatsapp !== undefined) overrides.whatsapp = String(src.whatsapp || '').replace(/\D/g, '');
+          } else {
+            return json({ error: 'Formato JSON no válido' }, 400);
+          }
+          await putKV(env, 'overrides', overrides);
+          const c = mergeCatalog(overrides);
+          return json({ ok: true, products: c.products.length, categories: c.categories.length });
+        }
+
         if (p === '/api/admin/warranty' && method === 'GET') return json({ claims: warranty });
         return json({ error: 'no existe' }, 404);
       }
