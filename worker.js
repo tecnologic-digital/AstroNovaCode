@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import './public/data/catalog.js';
+import catalogMod from './public/data/catalog.js';
 
 const PAGES = {
   '/': 'index', '/shop': 'index', '/products': 'products', '/best-sellers': 'best-sellers',
@@ -76,7 +76,9 @@ function setSessionCookieHeader(token) {
 }
 
 function getBaseCatalog() {
-  return globalThis.ANCCatalog || { CATEGORIES: [], PRODUCTS: [] };
+  if (globalThis.ANCCatalog && globalThis.ANCCatalog.PRODUCTS) return globalThis.ANCCatalog;
+  if (catalogMod && catalogMod.ANCCatalog) return catalogMod.ANCCatalog;
+  return { CATEGORIES: [], PRODUCTS: [] };
 }
 
 function mergeCatalog(overrides) {
