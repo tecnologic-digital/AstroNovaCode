@@ -173,17 +173,44 @@
     var payload;
     try { payload = JSON.parse(sessionStorage.getItem('anc-checkout') || 'null'); } catch (e) { payload = null; }
     if (!payload) { location.href = '/products'; return; }
+    await API.remoteCatalog();
     var p = ANCProductBySlug(payload.slug);
     if (!p) { location.href = '/products'; return; }
-    var plan = p.plans[payload.plan] || p.plans[0];
-    var qty = Math.max(1, Math.min(10, payload.qty || 1));
+    var plans = Array.isArray(p.plans) && p.plans.length ? p.plans : [{ label: 'Estándar', duration: '1 mes', pricePEN: 0, priceUSD: 0, stock: p.stock || 1 }];
+    var planIdx = (payload.plan >= 0 && plans[payload.plan]) ? payload.plan : 0;
+    var plan = plans[planIdx];
+    var qty = Math.max(1, Math.min(10, +payload.qty || 1));
     var cur = payload.currency || API.CURRENCY();
     var money3 = function (pen, usd) { return cur === 'USD' ? '$ ' + usd : 'S/ ' + pen; };
 
-    $('#anc-co-ico').textContent = p.icon;
-    $('#anc-co-ico').style.background = 'var(--g-' + p.hue + ')';
-    $('#anc-co-name').textContent = p.name + ' · ' + plan.label;
-    $('#anc-co-plan').textContent = plan.duration + ' · ' + p.warranty;
+    var icoEl = $('#anc-co-ico');
+    if (p.image) icoEl.innerHTML = '<img class="anc-tile-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">';
+    else icoEl.textContent = p.icon || '📦';
+    icoEl.style.background = Number(p.hue) === 6 ? '#3b82f6' : 'var(--g-' + (p.hue != null ? p.hue : 0) + ')';
+    function renderPlanMeta() {
+      $('#anc-co-name').textContent = p.name + ' · ' + plan.label;
+      $('#anc-co-plan').textContent = (plan.duration || '') + (p.warranty ? ' · ' + p.warranty : '');
+    }
+    renderPlanMeta();
+    if (plans.length > 1) {
+      var planSel = document.createElement('select');
+      planSel.id = 'anc-co-plan-sel';
+      planSel.className = 'anc-ceo-input';
+      planSel.style.marginTop = '6px';
+      planSel.setAttribute('aria-label', 'Cambiar plan');
+      planSel.innerHTML = plans.map(function (pl, i) {
+        return '<option value="' + i + '"' + (i === planIdx ? ' selected' : '') + '>' + esc(pl.label) + ' — ' + money3(pl.pricePEN, pl.priceUSD) + '</option>';
+      }).join('');
+      $('#anc-co-plan').insertAdjacentElement('afterend', planSel);
+      planSel.addEventListener('change', function () {
+        planIdx = +planSel.value || 0;
+        plan = plans[planIdx] || plans[0];
+        payload.plan = planIdx;
+        sessionStorage.setItem('anc-checkout', JSON.stringify(payload));
+        renderPlanMeta();
+        updateFigures();
+      });
+    }
     $('#anc-co-qty .anc-qty-n').textContent = qty;
 
     var FALLBACK_METHODS = [
@@ -235,8 +262,13 @@
       $('#anc-co-summary').hidden = step !== 1;
       $('#anc-co-pay').hidden = step !== 2;
       $('#anc-co-done').hidden = step !== 3;
-      $$('#anc-steps li').forEach(function (li, i) { li.className = i < step ? 'anc-step-done' : (i === step ? 'anc-step-now' : ''); });
+      $$('#anc-steps li').forEach(function (li, i) {
+        var n = i + 1;
+        li.className = n < step ? 'anc-step-done' : (n === step ? 'anc-step-now' : '');
+      });
     }
+    show(1);
+    updateFigures();
     $('#anc-co-to-pay').addEventListener('click', function () { updateFigures(); showMethod(); show(2); });
     $('#anc-co-back').addEventListener('click', function () { show(1); });
     $$('#anc-co-qty [data-q]').forEach(function (b) {
@@ -246,7 +278,17 @@
       });
     });
     $$('#anc-co-summary [data-cur]').forEach(function (b) {
-      b.addEventListener('click', function () { cur = b.getAttribute('data-cur'); updateFigures(); showMethod(); });
+      b.addEventListener('click', function () {
+        cur = b.getAttribute('data-cur');
+        var ps = $('#anc-co-plan-sel');
+        if (ps) {
+          Array.prototype.forEach.call(ps.options, function (opt, i) {
+            var pl = plans[i];
+            if (pl) opt.textContent = pl.label + ' — ' + money3(pl.pricePEN, pl.priceUSD);
+          });
+        }
+        updateFigures(); showMethod();
+      });
     });
 
     $('#anc-co-confirm').addEventListener('click', async function () {

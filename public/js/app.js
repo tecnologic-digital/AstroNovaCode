@@ -82,21 +82,24 @@
   };
 
   function visibleProducts() {
-    var P = ANCCatalog.PRODUCTS.filter(function (p) { return p.status !== 'hidden'; });
+    var P = ANCCatalog.PRODUCTS.filter(function (p) { return p && p.status !== 'hidden'; });
     if (state.cat !== 'all') P = P.filter(function (p) { return p.category === state.cat; });
-    if (state.stock) P = P.filter(function (p) { return p.status === 'available'; });
-    if (state.shelf === 'best') P = P.sort(function (a, b) { return b.sold - a.sold; }).slice(0, 12);
+    if (state.stock) P = P.filter(function (p) { return p.status !== 'outofstock' && (p.stock == null || p.stock > 0); });
+    if (state.shelf === 'best') P = P.sort(function (a, b) { return (b.sold || 0) - (a.sold || 0); }).slice(0, 12);
     if (state.shelf === 'new') P = P.slice().reverse().slice(0, 12);
     if (state.q) {
       var q = state.q.toLowerCase();
       P = P.filter(function (p) {
-        return p.name.toLowerCase().indexOf(q) >= 0 || p.description.toLowerCase().indexOf(q) >= 0 ||
-          (ANCCategoryById(p.category) && ANCCategoryById(p.category).name.toLowerCase().indexOf(q) >= 0);
+        var cat = ANCCategoryById(p.category);
+        return (p.name || '').toLowerCase().indexOf(q) >= 0 ||
+          (p.slug || '').toLowerCase().indexOf(q) >= 0 ||
+          (p.description || '').toLowerCase().indexOf(q) >= 0 ||
+          (cat && (cat.name || '').toLowerCase().indexOf(q) >= 0);
       });
     }
     if (state.sort === 'low') P.sort(function (a, b) { return priceOf(a, 0) - priceOf(b, 0); });
     else if (state.sort === 'high') P.sort(function (a, b) { return priceOf(b, 0) - priceOf(a, 0); });
-    else if (state.sort === 'best') P.sort(function (a, b) { return b.sold - a.sold; });
+    else if (state.sort === 'best') P.sort(function (a, b) { return (b.sold || 0) - (a.sold || 0); });
     return P;
   }
   function priceOf(p, i) {
@@ -276,7 +279,8 @@
     function pick(i) {
       sel = i;
       $$('#anc-plan-choices .anc-plan').forEach(function (b, j) { b.setAttribute('aria-checked', String(j === i)); });
-      var q = +$('#anc-q').textContent;
+      var qEl = $('#anc-quick-qty');
+      var q = qEl ? (+qEl.textContent || 1) : 1;
       var pl = p.plans[i];
       $('#anc-quick-total').textContent = money(pl.pricePEN * q, pl.priceUSD * q);
     }
@@ -285,14 +289,17 @@
     });
     body.querySelectorAll('[data-q]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var cur = +$('#anc-q').textContent + (+b.getAttribute('data-q'));
-        var max = p.plans[sel].stock || 1;
-        $('#anc-q').textContent = Math.min(max, Math.max(1, cur));
+        var qEl = $('#anc-quick-qty');
+        var cur = (qEl ? (+qEl.textContent || 1) : 1) + (+b.getAttribute('data-q'));
+        var max = Math.max(1, p.plans[sel].stock || 10);
+        if (qEl) qEl.textContent = Math.min(max, Math.max(1, cur));
         pick(sel);
       });
     });
     $('#anc-quick-buy').addEventListener('click', function () {
-      var pl = p.plans[sel]; var q = +$('#anc-q').textContent;
+      var pl = p.plans[sel];
+      var qEl = $('#anc-quick-qty');
+      var q = qEl ? Math.max(1, +qEl.textContent || 1) : 1;
       var payload = { slug: p.slug, plan: sel, qty: q, amount: CURRENCY === 'PEN' ? pl.pricePEN * q : pl.priceUSD * q, currency: CURRENCY };
       sessionStorage.setItem('anc-checkout', JSON.stringify(payload));
       dlg.close();
@@ -320,6 +327,7 @@
     var q = $('#anc-q'); if (q) q.value = state.q;
     var s = $('#anc-sort'); if (s) s.value = state.sort;
     var st = $('#anc-stock'); if (st) st.checked = state.stock;
+    var stl = $('#anc-shelf-stock'); if (stl) stl.checked = state.stock;
     $$('.anc-seg button[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === state.view)); });
     $$('.anc-chip').forEach(function (c) { c.setAttribute('aria-current', String(c.getAttribute('data-cat') === state.cat) ? 'page' : false); });
     $$('.anc-side-item').forEach(function (c) { c.setAttribute('aria-current', String(c.getAttribute('data-cat') === state.cat) ? 'page' : false); });
@@ -456,13 +464,15 @@
 
   /* ---------- Sidebar / chips de categorías ---------- */
   function initCats() {
+    var cats = (ANCCatalog.CATEGORIES || []).filter(function (c) { return c && c.id && c.name; });
+    var visibleProds = (ANCCatalog.PRODUCTS || []).filter(function (p) { return p && p.status !== 'hidden'; });
     var side = $('#anc-side');
     if (side) {
       var counts = {};
-      ANCCatalog.PRODUCTS.forEach(function (p) { counts[p.category] = (counts[p.category] || 0) + 1; });
-      var total = ANCCatalog.PRODUCTS.length;
+      visibleProds.forEach(function (p) { counts[p.category] = (counts[p.category] || 0) + 1; });
+      var total = visibleProds.length;
       var html = '<a class="anc-side-item anc-side-all" data-cat="all" href="/products"><span class="anc-side-ico">▦</span><span class="anc-side-name">Todos los productos</span><span class="anc-side-count">' + total + '</span></a>';
-      ANCCatalog.CATEGORIES.forEach(function (c) {
+      cats.forEach(function (c) {
         var n = counts[c.id] || 0;
         html += '<a class="anc-side-item" data-cat="' + c.id + '" href="/products?cat=' + c.id + '"><span class="anc-side-ico">' + catIconHtml(c) + '</span><span class="anc-side-name">' + c.name + '</span><span class="anc-side-count">' + n + '</span></a>';
       });
@@ -470,12 +480,12 @@
     }
     var sw = $('#anc-switch');
     if (sw) {
-      sw.innerHTML = '<a class="anc-chip" data-cat="all" href="/products">▦ Todos</a>' + ANCCatalog.CATEGORIES.map(function (c) {
+      sw.innerHTML = '<a class="anc-chip" data-cat="all" href="/products">▦ Todos</a>' + cats.map(function (c) {
         return '<a class="anc-chip" data-cat="' + c.id + '" href="/products?cat=' + c.id + '">' + catIconHtml(c) + ' ' + c.name + '</a>';
       }).join('');
     }
     var cnt = $('#anc-cat-count');
-    if (cnt) cnt.textContent = ANCCatalog.CATEGORIES.length;
+    if (cnt) cnt.textContent = cats.length;
   }
 
   function escHtml(s) {
