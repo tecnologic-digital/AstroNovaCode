@@ -81,21 +81,6 @@
       var cat = ANCCategoryById(p.category);
       var off = p.status === 'outofstock' || p.stock === 0;
       var hue = off ? 'var(--ruby)' : (Number(p.hue) === 6 ? '#3b82f6' : 'var(--g-' + p.hue + ')');
-      var heroEl = $('.anc-pp-hero');
-      if (heroEl) {
-        var oldBg = heroEl.querySelector('.anc-pp-hero-bg');
-        if (oldBg) oldBg.remove();
-        if (p.image) {
-          heroEl.classList.add('anc-pp-has-img');
-          var bgImg = document.createElement('img');
-          bgImg.className = 'anc-pp-hero-bg';
-          bgImg.src = p.image;
-          bgImg.alt = p.name || '';
-          heroEl.insertBefore(bgImg, heroEl.firstChild);
-        } else {
-          heroEl.classList.remove('anc-pp-has-img');
-        }
-      }
       var icoEl = $('#anc-pp-icon');
       if (p.image) icoEl.innerHTML = '<img class="anc-tile-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">';
       else icoEl.textContent = p.icon;
