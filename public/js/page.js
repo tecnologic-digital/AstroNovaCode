@@ -86,7 +86,19 @@
       else icoEl.textContent = p.icon;
       icoEl.style.background = hue;
       $('#anc-pp-title').textContent = p.name;
-      $('#anc-pp-desc').textContent = p.description;
+      $('#anc-pp-desc').textContent = p.description || '';
+      var extraEl = $('#anc-pp-extra');
+      if (extraEl) {
+        var blocks = [
+          { k: 'benefits', t: 'Beneficios Premium' },
+          { k: 'specs', t: 'Especificaciones del servicio' },
+          { k: 'conditions', t: 'Condiciones de uso' },
+          { k: 'requestDetails', t: 'Detalle de solicitud' }
+        ].filter(function (b) { return p[b.k] && String(p[b.k]).trim(); });
+        extraEl.innerHTML = blocks.map(function (b) {
+          return '<div style="padding-top:10px;border-top:1px solid var(--line);"><h3 style="margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);">' + b.t + '</h3><p class="anc-pp-desc">' + esc(p[b.k]) + '</p></div>';
+        }).join('');
+      }
       var g = $('#anc-pp-group'); g.textContent = cat ? cat.name : 'Categoría'; g.href = '/products?cat=' + p.category;
       var crumb = $('#anc-crumb'); crumb.textContent = p.name; crumb.href = '/product/' + p.slug;
       $('#anc-pp-badges').innerHTML =
@@ -869,7 +881,11 @@
     $('#anc-ceo-p-status').value = p ? p.status : 'available';
     $('#anc-ceo-p-delivery').value = p ? p.delivery : 'instant';
     $('#anc-ceo-p-warranty').value = p ? p.warranty : 'Garantía 3 días';
-    $('#anc-ceo-p-desc').value = p ? p.description : '';
+    $('#anc-ceo-p-desc').value = p ? (p.description || '') : '';
+    if ($('#anc-ceo-p-benefits')) $('#anc-ceo-p-benefits').value = (p && p.benefits) ? p.benefits : '';
+    if ($('#anc-ceo-p-specs')) $('#anc-ceo-p-specs').value = (p && p.specs) ? p.specs : '';
+    if ($('#anc-ceo-p-conditions')) $('#anc-ceo-p-conditions').value = (p && p.conditions) ? p.conditions : '';
+    if ($('#anc-ceo-p-request')) $('#anc-ceo-p-request').value = (p && p.requestDetails) ? p.requestDetails : '';
     updateEditorPreview();
     renderPlanEditor(p);
     $('#anc-ceo-p-delete').hidden = !p;
@@ -1009,6 +1025,10 @@
         delivery: $('#anc-ceo-p-delivery').value,
         warranty: $('#anc-ceo-p-warranty').value.trim(),
         description: $('#anc-ceo-p-desc').value.trim(),
+        benefits: $('#anc-ceo-p-benefits') ? $('#anc-ceo-p-benefits').value.trim() : '',
+        specs: $('#anc-ceo-p-specs') ? $('#anc-ceo-p-specs').value.trim() : '',
+        conditions: $('#anc-ceo-p-conditions') ? $('#anc-ceo-p-conditions').value.trim() : '',
+        requestDetails: $('#anc-ceo-p-request') ? $('#anc-ceo-p-request').value.trim() : '',
         plans: plans,
         stock: maxStock
       };
