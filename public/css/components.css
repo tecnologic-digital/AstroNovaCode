@@ -242,7 +242,10 @@ body:not([data-page="checkout"]):not(:has(> .anc-announce))::before {
 }
 .anc-pc:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--primary) 50%, var(--line)); box-shadow: var(--glass-hi), 0 0 0 1px color-mix(in srgb, var(--primary) 30%, transparent), 0 14px 34px -14px var(--glow-c); }
 .anc-pc:focus-within { border-color: var(--focus); }
-.anc-pc-media { position: relative; display: grid; place-items: center; height: 96px; border-bottom: 2px solid var(--line); text-decoration: none; overflow: hidden; }
+.anc-pc-media { position: relative; display: grid; place-items: center; height: 112px; border-bottom: 2px solid var(--line); text-decoration: none; overflow: hidden; }
+.anc-pc-media.anc-pc-has-img { display: block; padding: 0; }
+.anc-pc-cover-img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .22s ease; }
+.anc-pc:hover .anc-pc-media.anc-pc-has-img .anc-pc-cover-img { transform: scale(1.04); }
 .anc-pc-media .anc-tile-face {
   display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-control);
   filter: drop-shadow(0 5px 0 rgb(var(--shade) / .4)); transition: transform .15s steps(3); z-index: 1; overflow: hidden;

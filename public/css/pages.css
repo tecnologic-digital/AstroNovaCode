@@ -40,6 +40,23 @@
   pointer-events: none;
   z-index: -1;
 }
+.anc-pp-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  pointer-events: none;
+}
+.anc-pp-hero.anc-pp-has-img {
+  background-image: linear-gradient(90deg, rgba(24, 10, 12, .88) 0%, rgba(36, 15, 17, .62) 48%, rgba(20, 10, 12, .22) 100%);
+  background-size: 100% 100%;
+}
+.anc-pp-hero.anc-pp-has-img::before {
+  display: none;
+}
 .nova-ember-header::before {
   inset: -8px 0 -8px 34%;
   background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20520%20120%22%20shape-rendering%3D%22crispEdges%22%3E%3Cg%20fill%3D%22%23ed6848%22%20opacity%3D%22.14%22%3E%3Cpath%20d%3D%22M0%20120V98h32V84h28V92h24V70h40V58h20V72h24V88h44V66h24V45h32V56h24V76h28V64h32V82h24V94h32V70h24V52h32V38h20V56h24V80h12v40Z%22%2F%3E%3Cpath%20d%3D%22M0%20120V108h64V98h60V109h48V95h52V105h52V86h36V100h64V89h44V103h100v17Z%22%20fill%3D%22%23ffad72%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23f27955%22%20stroke-width%3D%221.3%22%20opacity%3D%22.45%22%3E%3Cpath%20d%3D%22M54%2028h54v8h36v9h80m-26%2046h44v-8h40v-8h42m47-58h44v8h43v15h46M304%2022h44v12h28m-34%2065h64v-7h52%22%2F%3E%3Cpath%20d%3D%22M12%2074h34v-8h48m344%2018h32v-12h38%22%20opacity%3D%22.65%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%28350%2057%29%22%20stroke%3D%22%23ff9a65%22%20fill%3D%22none%22%20stroke-width%3D%222%22%3E%3Cpath%20d%3D%22M-36%20-8h8v-8h8v-8h12v-8H8v8h12v8h8v8h8V8h-8v8h-8v8H8v8H-8v-8h-12v-8h-8V8h-8Z%22%20opacity%3D%22.5%22%2F%3E%3Cpath%20d%3D%22M-16%20-8h8v-8H8v8h8V8H8v8H-8V8h-8Z%22%20fill%3D%22%23ff6f45%22%20fill-opacity%3D%22.19%22%2F%3E%3Cpath%20d%3D%22M-8%200H8M0%20-8V8%22%20stroke%3D%22%23ffc395%22%20opacity%3D%22.8%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffad72%22%20opacity%3D%22.6%22%3E%3Crect%20x%3D%22109%22%20y%3D%2213%22%20width%3D%223%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%22171%22%20y%3D%2237%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22240%22%20y%3D%2212%22%20width%3D%223%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%22297%22%20y%3D%2266%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22405%22%20y%3D%2248%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22455%22%20y%3D%228%22%20width%3D%223%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%22485%22%20y%3D%2262%22%20width%3D%223%22%20height%3D%223%22%2F%3E%3Crect%20x%3D%22263%22%20y%3D%2291%22%20width%3D%223%22%20height%3D%223%22%2F%3E%3C%2Fg%3E%3Cg%20fill%3D%22%23ffd6a8%22%20opacity%3D%22.5%22%3E%3Crect%20x%3D%22143%22%20y%3D%2244%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22222%22%20y%3D%2243%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22374%22%20y%3D%2232%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3Crect%20x%3D%22456%22%20y%3D%2290%22%20width%3D%224%22%20height%3D%224%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") right center / auto 100% no-repeat;

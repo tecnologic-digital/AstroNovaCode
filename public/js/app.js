@@ -160,8 +160,9 @@
       : '<button class="anc-btn anc-btn-small" data-open="' + p.slug + '">Ver planes</button><a class="anc-pc-quick" data-open="' + p.slug + '" title="Comprar" aria-label="Comprar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2M9 20h.01M17 20h.01"/></svg></a><button class="anc-heart" data-fav="' + p.slug + '" aria-pressed="' + (favs().indexOf(p.slug) >= 0) + '" title="Guardar">♥</button>';
     return '<article class="anc-pc ' + hue + (off ? ' anc-pc-off' : '') + '" style="--i:' + i + ' " data-card="' + p.slug + '">'
       + stockBadge(p)
-      + '<a class="anc-pc-media" href="/product/' + p.slug + '" aria-label="' + p.name + '">'
-      + '<span class="anc-tile-face">' + tileVisual(p) + '</span></a>'
+      + '<a class="anc-pc-media' + (p.image ? ' anc-pc-has-img' : '') + '" href="/product/' + p.slug + '" aria-label="' + escHtml(p.name) + '">'
+      + (p.image ? '<img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">' : '<span class="anc-tile-face">' + tileVisual(p) + '</span>')
+      + '</a>'
       + '<div class="anc-pc-body">'
       + '<span class="anc-pc-group">' + (cat ? cat.name : '') + '</span>'
       + '<a class="anc-pc-name" href="/product/' + p.slug + '">' + p.name + '</a>'

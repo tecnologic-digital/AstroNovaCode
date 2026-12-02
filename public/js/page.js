@@ -81,6 +81,21 @@
       var cat = ANCCategoryById(p.category);
       var off = p.status === 'outofstock' || p.stock === 0;
       var hue = off ? 'var(--ruby)' : (Number(p.hue) === 6 ? '#3b82f6' : 'var(--g-' + p.hue + ')');
+      var heroEl = $('.anc-pp-hero');
+      if (heroEl) {
+        var oldBg = heroEl.querySelector('.anc-pp-hero-bg');
+        if (oldBg) oldBg.remove();
+        if (p.image) {
+          heroEl.classList.add('anc-pp-has-img');
+          var bgImg = document.createElement('img');
+          bgImg.className = 'anc-pp-hero-bg';
+          bgImg.src = p.image;
+          bgImg.alt = p.name || '';
+          heroEl.insertBefore(bgImg, heroEl.firstChild);
+        } else {
+          heroEl.classList.remove('anc-pp-has-img');
+        }
+      }
       var icoEl = $('#anc-pp-icon');
       if (p.image) icoEl.innerHTML = '<img class="anc-tile-img" src="' + esc(p.image) + '" alt="' + esc(p.name) + '">';
       else icoEl.textContent = p.icon;
@@ -910,7 +925,7 @@
       if (file.type === 'image/svg+xml' || res.length < 40000) { cb(res); return; }
       var img = new Image();
       img.onload = function () {
-        var max = 256;
+        var max = 960;
         var w = img.width, h = img.height;
         if (w > max || h > max) {
           var ratio = Math.min(max / w, max / h);
@@ -921,7 +936,8 @@
         canvas.width = w; canvas.height = h;
         var ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
-        cb(canvas.toDataURL('image/png'));
+        var webp = canvas.toDataURL('image/webp', 0.86);
+        cb(webp && webp.indexOf('data:image/webp') === 0 ? webp : canvas.toDataURL('image/png'));
       };
       img.onerror = function () { cb(res); };
       img.src = res;
