@@ -161,7 +161,7 @@
     return '<article class="anc-pc ' + hue + (off ? ' anc-pc-off' : '') + '" style="--i:' + i + ' " data-card="' + p.slug + '">'
       + stockBadge(p)
       + '<a class="anc-pc-media' + (p.image ? ' anc-pc-has-img' : '') + '" href="/product/' + p.slug + '" aria-label="' + escHtml(p.name) + '">'
-      + (p.image ? '<img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">' : '<span class="anc-tile-face">' + tileVisual(p) + '</span>')
+      + (p.image ? '<img class="anc-pc-bg-img" src="' + escHtml(p.image) + '" alt="" aria-hidden="true"><img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">' : '<span class="anc-tile-face">' + tileVisual(p) + '</span>')
       + '</a>'
       + '<div class="anc-pc-body">'
       + '<span class="anc-pc-group">' + (cat ? cat.name : '') + '</span>'
