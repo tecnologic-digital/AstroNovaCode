@@ -827,7 +827,9 @@
       document.addEventListener('visibilitychange', function () { if (root._nvSchedule) root._nvSchedule(); });
       reduce.addEventListener('change', function () { if (root._nvSchedule) root._nvSchedule(); });
     }
-    show(0);
+    var featIdx = 0;
+    brands.forEach(function (b, i) { if (b && b.featured && !featIdx) featIdx = i; });
+    show(featIdx);
     schedule();
   }
 

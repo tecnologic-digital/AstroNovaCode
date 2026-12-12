@@ -1693,8 +1693,11 @@
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
       '<div style="display:flex;align-items:center;gap:10px;">' +
       '<span class="anc-tile-face pp-prev" style="width:38px;height:38px;padding:4px;background:#1a1112;border:1px solid ' + esc(b.color || '#65473c') + ';">' + prevHtml + '</span>' +
-      '<b>Slot 0' + (idx + 1) + ' · ' + esc(b.name || 'Marca') + '</b></div>' +
-      '<span class="anc-mono anc-small anc-muted">' + esc(b.category || '') + '</span>' +
+      '<b>Slot 0' + (idx + 1) + ' · ' + esc(b.name || 'Marca') + (b.featured ? ' ⭐' : '') + '</b></div>' +
+      '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+      '<label class="anc-chipbtn" style="cursor:pointer;margin:0;display:inline-flex;gap:5px;align-items:center;"><input type="radio" name="pp-featured" class="pp-featured"' + (b.featured ? ' checked' : '') + '> ⭐ Destacado</label>' +
+      '<button type="button" class="anc-chipbtn pp-fill" title="Rellenar nombre, plan, categoría e imagen desde el producto enlazado">✔ Usar producto</button>' +
+      '</div>' +
       '</div>' +
       '<div class="anc-ceo-method-fields">' +
       '<label class="anc-label">Nombre<input type="text" class="anc-ceo-input pp-name" value="' + esc(b.name || '') + '" placeholder="Netflix"></label>' +
@@ -1751,6 +1754,25 @@
         e.target.value = '';
       });
       box.addEventListener('click', function (e) {
+        var fill = e.target.closest('.pp-fill');
+        if (fill) {
+          var fc = fill.closest('[data-pp-idx]');
+          var slug = fc.querySelector('.pp-slug').value;
+          var prods = ceoState.products.length ? ceoState.products : (ANCCatalog.PRODUCTS || []);
+          var pr = prods.find(function (x) { return x.slug === slug; });
+          if (!pr) { API.toast('Primero elige un producto del catálogo en "Enlace a producto".', 'bad'); return; }
+          var catObj = (ceoState.categories || []).find(function (c) { return c.id === pr.category; }) || ANCCategoryById(pr.category);
+          var pl0 = (pr.plans && pr.plans[0]) || {};
+          fc.querySelector('.pp-name').value = pr.name || '';
+          fc.querySelector('.pp-plan').value = pl0.label ? (pl0.label + (pl0.pricePEN ? ' · S/ ' + pl0.pricePEN : '')) : 'Plan Premium';
+          fc.querySelector('.pp-cat').value = (catObj ? catObj.name : pr.category || '').toUpperCase();
+          if (pr.image) {
+            fc.querySelector('.pp-image').value = pr.image;
+            fc.querySelector('.pp-prev').innerHTML = '<img class="anc-tile-img" src="' + esc(pr.image) + '" alt="">';
+          }
+          API.toast('Datos cargados desde ' + pr.name + '. Pulsa Guardar y publicar.', 'ok');
+          return;
+        }
         var clr = e.target.closest('.pp-clear-img');
         if (!clr) return;
         var card = clr.closest('[data-pp-idx]');
@@ -1784,6 +1806,7 @@
           color: card.querySelector('.pp-color').value.trim() || '#e50914',
           slug: card.querySelector('.pp-slug').value,
           image: card.querySelector('.pp-image').value.trim(),
+          featured: !!card.querySelector('.pp-featured:checked'),
           svg: orig.svg || (defs[idx] && defs[idx].svg) || ''
         };
       });
