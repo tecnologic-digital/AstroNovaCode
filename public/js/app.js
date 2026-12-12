@@ -27,7 +27,13 @@
     var curLabel = $('#anc-cur-label');
     if (curLabel) curLabel.textContent = 'Moneda: ' + CURRENCY;
     $$('[data-price]').forEach(function (el) {
-      el.textContent = money(+el.getAttribute('data-pen'), +el.getAttribute('data-usd'));
+      var val = CURRENCY === 'PEN' ? +el.getAttribute('data-pen') : +el.getAttribute('data-usd');
+      if (el.classList.contains('anc-v4-amount')) {
+        var pp = formatPriceParts(val);
+        el.innerHTML = SYMBOL[CURRENCY] + ' ' + pp.whole + '<span>' + pp.dec + '</span>';
+      } else {
+        el.textContent = money(+el.getAttribute('data-pen'), +el.getAttribute('data-usd'));
+      }
     });
   }
   function switchCurrency(cur) {
@@ -146,32 +152,58 @@
     return Number(h) === 6 ? '#3b82f6' : 'var(--g-' + (h != null ? h : 0) + ')';
   }
 
+  function formatPriceParts(val) {
+    var n = Number(val || 0);
+    var fixed = n % 1 === 0 ? String(n) : n.toFixed(2);
+    var parts = fixed.split('.');
+    return { whole: parts[0], dec: parts[1] ? '.' + parts[1] : '.00' };
+  }
+
   function productCard(p, i) {
     var cat = ANCCategoryById(p.category);
     var off = p.status === 'outofstock' || p.stock === 0;
     var plan = bestPlan(p);
     var hue = off ? 'anc-hue-off' : 'anc-hue-' + p.hue;
-    var facts = [];
-    facts.push('⏱ ' + plan.duration);
-    if (p.warranty) facts.push('🛡 ' + p.warranty);
-    var notifyBtn = off ? '<button class="anc-btn anc-btn-small anc-notify" data-notify="' + p.slug + '">Notify me</button>' : '';
-    var actions = off
-      ? '<a class="anc-pc-quick" data-open="' + p.slug + '" title="Ver detalles" aria-label="Ver detalles"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2M9 20h.01M17 20h.01"/></svg></a><button class="anc-heart" data-fav="' + p.slug + '" aria-pressed="false" title="Guardar">♥</button>'
-      : '<button class="anc-btn anc-btn-small" data-open="' + p.slug + '">Ver planes</button><a class="anc-pc-quick" data-open="' + p.slug + '" title="Comprar" aria-label="Comprar"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8L20 8H6.2M9 20h.01M17 20h.01"/></svg></a><button class="anc-heart" data-fav="' + p.slug + '" aria-pressed="' + (favs().indexOf(p.slug) >= 0) + '" title="Guardar">♥</button>';
-    return '<article class="anc-pc ' + hue + (off ? ' anc-pc-off' : '') + '" style="--i:' + i + ' " data-card="' + p.slug + '">'
-      + stockBadge(p)
-      + '<a class="anc-pc-media' + (p.image ? ' anc-pc-has-img' : '') + '" href="/product/' + p.slug + '" aria-label="' + escHtml(p.name) + '">'
-      + (p.image ? '<img class="anc-pc-bg-img" src="' + escHtml(p.image) + '" alt="" aria-hidden="true"><img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">' : '<span class="anc-tile-face">' + tileVisual(p) + '</span>')
-      + '</a>'
-      + '<div class="anc-pc-body">'
-      + '<span class="anc-pc-group">' + (cat ? cat.name : '') + '</span>'
-      + '<a class="anc-pc-name" href="/product/' + p.slug + '">' + p.name + '</a>'
-      + '<span class="anc-pc-cover">' + facts.join(' · ') + '</span>'
-      + stockBar(p)
-      + '<div class="anc-pc-foot">'
-      + '<div class="anc-pc-price" data-price data-pen="' + plan.pricePEN + '" data-usd="' + plan.priceUSD + '">' + money(plan.pricePEN, plan.priceUSD) + '</div>'
-      + '<div class="anc-pc-actions">' + actions + '</div>'
-      + '</div></div></article>';
+    var isFav = favs().indexOf(p.slug) >= 0;
+    var priceVal = CURRENCY === 'PEN' ? plan.pricePEN : plan.priceUSD;
+    var curSym = CURRENCY === 'PEN' ? 'S/ ' : '$ ';
+    var pp = formatPriceParts(priceVal);
+    var badgeHtml = '';
+    if (off) badgeHtml = '<span class="anc-v4-badge anc-v4-badge-off">' + (p.status === 'onorder' ? 'A PEDIDO' : 'AGOTADO') + '</span>';
+    else if (p.offers) badgeHtml = '<span class="anc-v4-badge anc-v4-badge-feat">★ OFERTA</span>';
+    else if (p.featured) badgeHtml = '<span class="anc-v4-badge"><svg viewBox="0 0 24 24"><path d="M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2Z"/></svg> PREMIUM</span>';
+    else badgeHtml = '<span class="anc-v4-badge anc-v4-badge-ok">DISPONIBLE</span>';
+
+    var stockTxt = off ? (p.status === 'onorder' ? 'A pedido' : 'Agotado') : (p.stock ? p.stock + ' disponibles' : 'Disponible');
+    var subText = (p.description || '').split(/\r?\n/).find(function (l) { return l.trim(); }) || (plan.duration + ' · ' + (p.delivery === 'instant' ? 'Entrega inmediata' : 'Entrega manual'));
+    if (subText.length > 54) subText = subText.slice(0, 52) + '…';
+
+    var visualContent = p.image
+      ? '<img class="anc-pc-bg-img" src="' + escHtml(p.image) + '" alt="" aria-hidden="true"><img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">'
+      : '<div style="width:100%;height:100%;display:grid;place-items:center;background:' + hueCss(p.hue) + '"><span class="anc-tile-face" style="width:64px;height:64px;font-size:38px;">' + tileVisual(p) + '</span></div>';
+
+    return '<article class="anc-pc anc-pc-v4 ' + hue + (off ? ' anc-pc-off' : '') + '" style="--i:' + i + '" data-card="' + escHtml(p.slug) + '">'
+      + '<div class="anc-v4-visual">'
+      + '<a class="anc-v4-image" href="/product/' + escHtml(p.slug) + '" aria-label="Ver información de ' + escHtml(p.name) + '">' + visualContent + '</a>'
+      + badgeHtml
+      + '<button type="button" class="anc-v4-fav anc-heart" data-fav="' + escHtml(p.slug) + '" data-slug="' + escHtml(p.slug) + '" aria-label="Guardar en favoritos" aria-pressed="' + isFav + '"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button>'
+      + '</div>'
+      + '<div class="anc-v4-body">'
+      + '<div class="anc-v4-overline"><span>' + escHtml(cat ? cat.name : 'CATÁLOGO') + '</span><span class="anc-v4-stock' + (off ? ' anc-v4-stock-off' : '') + '"><i></i><span>' + stockTxt + '</span></span></div>'
+      + '<a class="anc-v4-title" href="/product/' + escHtml(p.slug) + '">' + escHtml(p.name) + '</a>'
+      + '<p class="anc-v4-sub">' + escHtml(subText) + '</p>'
+      + '<div class="anc-v4-facts">'
+      + '<span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ' + escHtml(plan.duration || '1 mes') + '</span>'
+      + (p.warranty ? '<span><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg> ' + escHtml(p.warranty) + '</span>' : '')
+      + '<span><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19V13m-9-5 9 5 9-5M7.5 5.5l9 5"/></svg> ' + (p.status === 'onorder' ? 'A pedido' : p.delivery === 'instant' ? 'Inmediata' : 'Manual') + '</span>'
+      + '</div>'
+      + '<div class="anc-v4-bottom"><div><span class="anc-v4-label">PRECIO DEL PLAN</span><strong class="anc-v4-amount" data-price data-pen="' + plan.pricePEN + '" data-usd="' + plan.priceUSD + '">' + curSym + pp.whole + '<span>' + pp.dec + '</span></strong></div><span class="anc-v4-period">/ ' + escHtml(plan.duration || '1 mes') + '</span></div>'
+      + '<div class="anc-v4-actions">'
+      + '<button type="button" class="anc-v4-btn anc-v4-outline" data-open="' + escHtml(p.slug) + '"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Ver planes</button>'
+      + '<button type="button" class="anc-v4-btn anc-v4-primary" data-open="' + escHtml(p.slug) + '"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M19 20h.01"/></svg> Comprar <span class="anc-v4-arrow">→</span></button>'
+      + '</div>'
+      + '<div class="anc-v4-note"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg> Compra segura · Atención por WhatsApp</div>'
+      + '</div></article>';
   }
 
   function productListRow(p) {
@@ -313,7 +345,15 @@
     var open = e.target.closest('[data-open]');
     if (open) { e.preventDefault(); openProduct(open.getAttribute('data-open')); return; }
     var fav = e.target.closest('[data-fav]');
-    if (fav) { e.preventDefault(); toggleFav(fav.getAttribute('data-fav')); toast(fav.getAttribute('data-fav') + ' guardado', 'ok'); return; }
+    if (fav) {
+      e.preventDefault();
+      toggleFav(fav.getAttribute('data-fav'));
+      fav.classList.remove('pop');
+      void fav.offsetWidth;
+      fav.classList.add('pop');
+      toast(fav.getAttribute('data-fav') + ' guardado', 'ok');
+      return;
+    }
     var notify = e.target.closest('[data-notify]');
     if (notify) { e.preventDefault(); toast('Te avisaremos cuando vuelva a estar disponible.', 'ok'); notify.setAttribute('aria-pressed', 'true'); return; }
     var clear = e.target.closest('[data-clear]');
@@ -561,6 +601,32 @@
     // Botón de "volver arriba"
     var toTop = $('#anc-totop');
     if (toTop) toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    // 3D tilt y brillo suave para tarjetas V4
+    var fine = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)');
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)');
+    if (fine && fine.matches && !(reduced && reduced.matches)) {
+      var activeTiltCard = null;
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target.closest && e.target.closest('.anc-pc-v4');
+        if (activeTiltCard && activeTiltCard !== card) {
+          activeTiltCard.classList.remove('tracking');
+          activeTiltCard.style.setProperty('--rx', '0deg');
+          activeTiltCard.style.setProperty('--ry', '0deg');
+          activeTiltCard = null;
+        }
+        if (!card) return;
+        activeTiltCard = card;
+        var r = card.getBoundingClientRect();
+        var x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        var y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        card.classList.add('tracking');
+        card.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((x - 0.5) * 8).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+      });
+    }
 
     renderNvMatrix(window.__ANC_PREMIUM_PLANS);
   });
