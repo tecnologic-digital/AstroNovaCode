@@ -250,16 +250,14 @@ body:not([data-page="checkout"]):not(:has(> .anc-announce))::before {
   background: var(--v4-paper);
   color: var(--v4-ink);
   padding: 9px;
-  box-shadow: 0 20px 52px #4f2b1318, 0 4px 12px #4f2b130a;
+  box-shadow: none;
   transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .55s var(--v4-ease), box-shadow .4s, border-color .25s;
+  transition: transform .55s var(--v4-ease), border-color .25s;
   position: relative;
   isolation: isolate;
   overflow: visible;
 }
-:root[data-theme="dark"] .anc-pc.anc-pc-v4, .anc-pc.anc-pc-v4 *, .anc-v4-dialog, .anc-v4-dialog * { corner-shape: round; }
-
-.anc-pc.anc-pc-v4 {
+:root[data-theme="dark"] .anc-pc.anc-pc-v4 {
   --v4-paper: #191315;
   --v4-ink: #f7efe8;
   --v4-muted: #b6a69a;
@@ -267,10 +265,10 @@ body:not([data-page="checkout"]):not(:has(> .anc-announce))::before {
   --v4-border: rgba(255, 255, 255, .14);
   --v4-fact-bg: rgba(255, 255, 255, .07);
   --v4-fact-ink: #dfd3c8;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, .55), 0 4px 14px rgba(0, 0, 0, .35);
+  box-shadow: none;
 }
-.anc-pc.anc-pc-v4:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); box-shadow: 0 30px 70px #4f2b1326; }
-.anc-pc.anc-pc-v4.tracking { transition: transform .12s linear, box-shadow .4s; }
+.anc-pc.anc-pc-v4:hover { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); box-shadow: none; }
+.anc-pc.anc-pc-v4.tracking { transition: transform .12s linear; }
 .anc-pc.anc-pc-v4::after {
   content: ''; pointer-events: none; position: absolute; inset: 0; border-radius: inherit;
   background: radial-gradient(ellipse at var(--mx, 50%) var(--my, 50%), #fff8e8a0, transparent 58%);
@@ -290,7 +288,7 @@ body:not([data-page="checkout"]):not(:has(> .anc-announce))::before {
 .anc-v4-badge, .anc-v4-fav { position: absolute; top: 10px; display: flex; align-items: center; gap: 5px; z-index: 2; }
 .anc-v4-badge {
   left: 10px; background: #ffedc8; color: #51351a; padding: 6px 8px; border-radius: 7px;
-  font-size: 9.5px; letter-spacing: .09em; font-weight: 850; box-shadow: 0 4px 15px #0003; text-transform: uppercase;
+  font-size: 9.5px; letter-spacing: .09em; font-weight: 850; box-shadow: none; text-transform: uppercase;
 }
 .anc-v4-badge svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.9; }
 .anc-v4-badge-off { background: #3f1618; color: #ffd4d6; border: 1px solid rgba(255, 255, 255, .18); }
@@ -357,8 +355,8 @@ body:not([data-page="checkout"]):not(:has(> .anc-announce))::before {
 .anc-v4-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .anc-v4-outline { background: var(--v4-paper); color: var(--v4-ink); border-color: var(--v4-border); }
 .anc-v4-outline:hover { background: var(--v4-fact-bg); border-color: #ba9d85; }
-.anc-v4-primary { background: linear-gradient(115deg, #a4342c, #7c1b1a); color: #fff; box-shadow: 0 6px 14px #8c24222b; }
-.anc-v4-primary:hover { background: linear-gradient(115deg, #b83d33, #8b2220); box-shadow: 0 9px 22px #8c24224a; }
+.anc-v4-primary { background: linear-gradient(115deg, #a4342c, #7c1b1a); color: #fff; box-shadow: none; }
+.anc-v4-primary:hover { background: linear-gradient(115deg, #b83d33, #8b2220); box-shadow: none; }
 .anc-v4-arrow { margin-left: auto; transition: transform .25s; }
 .anc-v4-btn:hover .anc-v4-arrow { transform: translateX(3px); }
 .anc-v4-note {
