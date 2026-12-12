@@ -315,13 +315,15 @@
         + '</div>';
     }).join('');
 
+    var infoParts = [];
+    if (p.description && String(p.description).trim()) infoParts.push(String(p.description).trim());
+    if (p.benefits && String(p.benefits).trim()) infoParts.push('BENEFICIOS PREMIUM\n' + String(p.benefits).trim());
+    if (p.specs && String(p.specs).trim()) infoParts.push('ESPECIFICACIONES DEL SERVICIO\n' + String(p.specs).trim());
     var accordions = [
-      { open: true, title: 'Descripción del producto', sub: 'Qué incluye el servicio', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>', text: p.description },
-      { open: false, title: 'Beneficios Premium', sub: 'Ventajas incluidas', icon: '<path d="M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2Z"/>', text: p.benefits },
-      { open: false, title: 'Especificaciones del servicio', sub: 'Detalles técnicos y acceso', icon: '<path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19V13m-9-5 9 5 9-5"/>', text: p.specs },
-      { open: false, title: 'Condiciones de uso', sub: 'Vigencia y restricciones', icon: '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>', text: p.conditions || ('• Duración según el plan elegido.\n• ' + (p.warranty || 'Garantía verificada') + '.\n• Uso personal conforme a las condiciones del servicio.') },
+      { open: true, title: 'Condiciones de uso', sub: 'Vigencia y restricciones', icon: '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>', text: p.conditions || ('• Duración según el plan elegido.\n• ' + (p.warranty || 'Garantía verificada') + '.\n• Uso personal conforme a las condiciones del servicio.') },
+      { open: false, title: 'Información del producto', sub: 'Qué incluye el servicio', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>', text: infoParts.join('\n\n') || 'Suscripción digital verificada.' },
       { open: false, title: 'Detalle de solicitud', sub: 'Cómo realizar tu pedido', icon: '<path d="M7 3h7l5 5v13H5V3h2Zm7 0v6h5M9 13h6m-6 4h6"/>', text: p.requestDetails || '1. Selecciona tu plan y cantidad.\n2. Confirma en el checkout y elige tu método de pago.\n3. Envía tu pedido directo por WhatsApp para atención inmediata.' }
-    ].filter(function (a) { return a.text && String(a.text).trim(); });
+    ];
 
     var accHtml = accordions.map(function (a) {
       return '<details' + (a.open ? ' open' : '') + '><summary><span class="anc-v4-detail-icon"><svg viewBox="0 0 24 24">' + a.icon + '</svg></span>'
