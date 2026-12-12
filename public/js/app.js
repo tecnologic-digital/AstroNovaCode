@@ -184,7 +184,7 @@
 
     return '<article class="anc-pc anc-pc-v4 ' + hue + (off ? ' anc-pc-off' : '') + '" style="--i:' + i + '" data-card="' + escHtml(p.slug) + '">'
       + '<div class="anc-v4-visual">'
-      + '<a class="anc-v4-image" href="/product/' + escHtml(p.slug) + '" aria-label="Ver información de ' + escHtml(p.name) + '">' + visualContent + '</a>'
+      + '<a class="anc-v4-image" href="/product/' + escHtml(p.slug) + '" data-open="' + escHtml(p.slug) + '" data-open-mode="detail" aria-label="Ver información de ' + escHtml(p.name) + '">' + visualContent + '</a>'
       + badgeHtml
       + '<button type="button" class="anc-v4-fav anc-heart" data-fav="' + escHtml(p.slug) + '" data-slug="' + escHtml(p.slug) + '" aria-label="Guardar en favoritos" aria-pressed="' + isFav + '"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button>'
       + '</div>'
@@ -199,8 +199,8 @@
       + '</div>'
       + '<div class="anc-v4-bottom"><div><span class="anc-v4-label">PRECIO DEL PLAN</span><strong class="anc-v4-amount" data-price data-pen="' + plan.pricePEN + '" data-usd="' + plan.priceUSD + '">' + curSym + pp.whole + '<span>' + pp.dec + '</span></strong></div><span class="anc-v4-period">/ ' + escHtml(plan.duration || '1 mes') + '</span></div>'
       + '<div class="anc-v4-actions">'
-      + '<button type="button" class="anc-v4-btn anc-v4-outline" data-open="' + escHtml(p.slug) + '"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Ver planes</button>'
-      + '<button type="button" class="anc-v4-btn anc-v4-primary" data-open="' + escHtml(p.slug) + '"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M19 20h.01"/></svg> Comprar <span class="anc-v4-arrow">→</span></button>'
+      + '<button type="button" class="anc-v4-btn anc-v4-outline" data-open="' + escHtml(p.slug) + '" data-open-mode="detail"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg> Ver planes</button>'
+      + '<button type="button" class="anc-v4-btn anc-v4-primary" data-open="' + escHtml(p.slug) + '" data-open-mode="buy"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M19 20h.01"/></svg> Comprar <span class="anc-v4-arrow">→</span></button>'
       + '</div>'
       + '<div class="anc-v4-note"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg> Compra segura · Atención por WhatsApp</div>'
       + '</div></article>';
@@ -279,71 +279,183 @@
     if (info) info.textContent = list.length + ' productos listos para comprar';
   }
 
-  /* ---------- Modal / quick view de planes ---------- */
-  function openProduct(slug) {
+  /* ---------- Modal flotante V4 (detalles + planes + resumen) ---------- */
+  function openProduct(slug, mode) {
     var p = ANCProductBySlug(slug);
     if (!p) return;
-    var dlg = $('#anc-quick');
-    if (!dlg) return;
-    var cat = ANCCategoryById(p.category);
-    var body = $('#anc-quick-body');
-    var plans = p.plans.map(function (pl, i) {
-      var off = pl.stock === 0;
-      var disc = pl.discount ? ' <small>-' + pl.discount + '%</small>' : '';
-      return '<button class="anc-plan' + (i === 0 ? '' : ' anc-plan-off') + (off ? ' anc-plan-off' : '') + '" role="radio" aria-checked="' + (i === 0 ? 'true' : 'false') + '" data-plan="' + i + '" ' + (off ? 'disabled' : '') + '>'
-        + '<span class="anc-plan-dot"></span><span class="anc-plan-text"><b>' + pl.label + '</b><span>' + pl.duration + (off ? ' · agotado' : ' · ' + pl.stock + ' en stock') + '</span></span>'
-        + '<span class="anc-plan-price" data-price data-pen="' + pl.pricePEN + '" data-usd="' + pl.priceUSD + '">' + money(pl.pricePEN, pl.priceUSD) + disc + '</span></button>';
-    }).join('');
-    body.innerHTML =
-      '<div class="anc-quick-head"><span class="anc-tile-face anc-quick-ico" style="width:64px;height:64px;background:' + hueCss(p.hue) + '">' + tileVisual(p) + '</span>'
-      + '<div class="anc-quick-title"><span class="anc-pc-group">' + (cat ? cat.name : '') + '</span><h2>' + p.name + '</h2>'
-      + '<div class="anc-pp-badges">' + staticBadge(p) + (p.featured ? '<span class="anc-pp-badge">PREMIUM</span>' : '') + '</div></div></div>'
-      + '<p class="anc-quick-desc">' + p.description + '</p>'
-      + '<div class="anc-choices" role="radiogroup" id="anc-plan-choices">' + plans + '</div>'
-      + '<div class="anc-qty-row"><span class="anc-label" style="display:inline">Cantidad</span>'
-      + '<div class="anc-qty"><button type="button" data-q="-1" aria-label="Menos">−</button><span class="anc-qty-n" id="anc-quick-qty">1</span><button type="button" data-q="1" aria-label="Más">+</button></div></div>'
-      + '<div class="anc-total-line"><span>Total</span><span id="anc-quick-total">' + money(p.plans[0].pricePEN, p.plans[0].priceUSD) + '</span></div>'
-      + '<div class="anc-pp-points"><li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> ' + p.warranty + '</li>'
-      + '<li><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg> ' + (p.delivery === 'instant' ? 'Entrega inmediata en pantalla y correo' : 'Entrega manual por nuestro equipo') + '</li></div>'
-      + '<div class="anc-quick-actions"><button class="anc-btn anc-btn-primary anc-btn-wide" id="anc-quick-buy">Continuar al pago</button>'
-      + '<a class="anc-btn-link anc-quick-more" href="/product/' + p.slug + '">Ver la página completa</a></div>';
-    dlg.showModal();
-    var sel = 0;
-    function pick(i) {
-      sel = i;
-      $$('#anc-plan-choices .anc-plan').forEach(function (b, j) { b.setAttribute('aria-checked', String(j === i)); });
-      var qEl = $('#anc-quick-qty');
-      var q = qEl ? (+qEl.textContent || 1) : 1;
-      var pl = p.plans[i];
-      $('#anc-quick-total').textContent = money(pl.pricePEN * q, pl.priceUSD * q);
+    var dlg = $('#anc-v4-dialog');
+    if (!dlg) {
+      dlg = document.createElement('dialog');
+      dlg.className = 'anc-v4-dialog';
+      dlg.id = 'anc-v4-dialog';
+      dlg.setAttribute('aria-labelledby', 'v4-modal-title');
+      document.body.appendChild(dlg);
+      dlg.addEventListener('click', function (e) {
+        var r = dlg.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+      });
     }
-    body.querySelectorAll('[data-plan]').forEach(function (b) {
-      b.addEventListener('click', function () { pick(+b.getAttribute('data-plan')); });
-    });
-    body.querySelectorAll('[data-q]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var qEl = $('#anc-quick-qty');
-        var cur = (qEl ? (+qEl.textContent || 1) : 1) + (+b.getAttribute('data-q'));
-        var max = Math.max(1, p.plans[sel].stock || 10);
-        if (qEl) qEl.textContent = Math.min(max, Math.max(1, cur));
-        pick(sel);
+    var cat = ANCCategoryById(p.category);
+    var plansList = Array.isArray(p.plans) && p.plans.length ? p.plans : [{ label: 'Estándar', duration: '1 mes', pricePEN: 0, priceUSD: 0, stock: p.stock || 1 }];
+    var off = p.status === 'outofstock' || p.stock === 0;
+    var stockTxt = off ? (p.status === 'onorder' ? 'A pedido' : 'Agotado') : (p.stock ? p.stock + ' disponibles' : 'Disponible');
+    var modeLabel = p.status === 'onorder' ? 'A pedido' : (p.delivery === 'instant' ? 'Entrega inmediata' : 'Entrega manual');
+    var heroVisual = p.image
+      ? '<img class="anc-pc-bg-img" src="' + escHtml(p.image) + '" alt="" aria-hidden="true"><img class="anc-pc-cover-img" src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '">'
+        + '<button type="button" class="anc-v4-zoom" id="v4-zoom-btn" aria-label="Ampliar imagen"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>'
+      : '<div style="width:100%;height:100%;display:grid;place-items:center;background:' + hueCss(p.hue) + '"><span class="anc-tile-face" style="width:72px;height:72px;font-size:44px;">' + tileVisual(p) + '</span></div>';
+
+    var plansHtml = plansList.map(function (pl, i) {
+      var pOff = pl.stock === 0;
+      var disc = pl.discount ? ' <em>-' + pl.discount + '%</em>' : '';
+      return '<div class="anc-v4-plan' + (i === 0 ? ' is-checked' : '') + (pOff ? ' is-disabled' : '') + '" data-v4-plan="' + i + '" role="radio" aria-checked="' + (i === 0 ? 'true' : 'false') + '" tabindex="0">'
+        + '<span class="anc-v4-radio"></span>'
+        + '<span><strong>' + escHtml(pl.label || 'Plan') + disc + '</strong><small>' + escHtml(pl.duration || '') + (pOff ? ' · agotado' : ' · ' + pl.stock + ' en stock') + '</small></span>'
+        + '<b>' + money(pl.pricePEN, pl.priceUSD) + '</b>'
+        + '</div>';
+    }).join('');
+
+    var accordions = [
+      { open: true, title: 'Descripción del producto', sub: 'Qué incluye el servicio', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>', text: p.description },
+      { open: false, title: 'Beneficios Premium', sub: 'Ventajas incluidas', icon: '<path d="M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2Z"/>', text: p.benefits },
+      { open: false, title: 'Especificaciones del servicio', sub: 'Detalles técnicos y acceso', icon: '<path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19V13m-9-5 9 5 9-5"/>', text: p.specs },
+      { open: false, title: 'Condiciones de uso', sub: 'Vigencia y restricciones', icon: '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/>', text: p.conditions || ('• Duración según el plan elegido.\n• ' + (p.warranty || 'Garantía verificada') + '.\n• Uso personal conforme a las condiciones del servicio.') },
+      { open: false, title: 'Detalle de solicitud', sub: 'Cómo realizar tu pedido', icon: '<path d="M7 3h7l5 5v13H5V3h2Zm7 0v6h5M9 13h6m-6 4h6"/>', text: p.requestDetails || '1. Selecciona tu plan y cantidad.\n2. Confirma en el checkout y elige tu método de pago.\n3. Envía tu pedido directo por WhatsApp para atención inmediata.' }
+    ].filter(function (a) { return a.text && String(a.text).trim(); });
+
+    var accHtml = accordions.map(function (a) {
+      return '<details' + (a.open ? ' open' : '') + '><summary><span class="anc-v4-detail-icon"><svg viewBox="0 0 24 24">' + a.icon + '</svg></span>'
+        + '<span>' + a.title + '<small>' + a.sub + '</small></span>'
+        + '<svg class="anc-v4-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>'
+        + '<div class="anc-v4-acc">' + escHtml(a.text) + '</div></details>';
+    }).join('');
+
+    var shortSub = (p.description || '').split(/\r?\n/).find(function (l) { return l.trim(); }) || 'Suscripción digital verificada.';
+    dlg.innerHTML =
+      '<div class="anc-v4-shell">'
+      + '<div class="anc-v4-modal-top"><div class="anc-v4-handle" aria-hidden="true"></div>'
+      + '<span class="anc-v4-brand"><svg viewBox="0 0 24 24"><path d="M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5 12 2Z"/></svg> ASTRO NOVA CODE <span> / </span> <span id="v4-step-label">DETALLES</span></span>'
+      + '<button type="button" class="anc-v4-close" id="v4-close-btn" aria-label="Cerrar ventana"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>'
+      + '<div class="anc-v4-reading"><span id="v4-reading-bar"></span></div>'
+      + '<div class="anc-v4-layout">'
+      + '<div class="anc-v4-content" id="v4-content-scroll">'
+      + '<div id="v4-detail-view">'
+      + '<header class="anc-v4-hero"><div class="anc-v4-hero-img">' + heroVisual + '</div><div><span class="anc-v4-kicker">' + escHtml(cat ? cat.name : 'CATÁLOGO') + '</span><h2 id="v4-modal-title">' + escHtml(p.name) + '</h2><p>' + escHtml(shortSub) + '</p><span class="anc-v4-stock' + (off ? ' anc-v4-stock-off' : '') + '"><i></i><span>' + stockTxt + '</span></span></div></header>'
+      + '<section class="anc-v4-section"><div class="anc-v4-section-title"><h3>Elige tu plan</h3><span>01 / PLAN</span></div><div class="anc-v4-plans" id="v4-plans-list" role="radiogroup">' + plansHtml + '</div>'
+      + '<div class="anc-v4-qty-row"><span style="font-size:12px;font-weight:750;">Cantidad</span><div class="anc-v4-qty-ctrl"><button type="button" id="v4-q-minus" aria-label="Menos">−</button><b id="v4-qty">1</b><button type="button" id="v4-q-plus" aria-label="Más">+</button></div></div></section>'
+      + '<section class="anc-v4-section anc-v4-info"><div class="anc-v4-section-title"><h3>Conoce tu suscripción</h3><span>02 / INFORMACIÓN</span></div>' + accHtml + '</section>'
+      + '</div>'
+      + '<section class="anc-v4-review" id="v4-review-view" hidden>'
+      + '<button type="button" class="anc-v4-back" id="v4-back-btn">← Volver a detalles</button>'
+      + '<div class="anc-v4-review-icon"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></div>'
+      + '<h2>Revisa tu pedido</h2><p>Confirma que el plan y cantidad son correctos antes de pasar al pago.</p>'
+      + '<div class="anc-v4-review-product">' + (p.image ? '<img src="' + escHtml(p.image) + '" alt="">' : '') + '<div><strong>' + escHtml(p.name) + '</strong><small id="v4-rev-meta"></small></div><b id="v4-rev-price"></b></div>'
+      + '<div class="anc-v4-review-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><span>Al continuar elegirás tu método de pago (Binance Pay, Yape, Plin, USDT) y confirmarás por WhatsApp.</span></div>'
+      + '<button type="button" class="anc-v4-btn anc-v4-outline" id="v4-copy-btn" style="padding:0 16px;">Copiar resumen del pedido</button>'
+      + '</section>'
+      + '</div>'
+      + '<aside class="anc-v4-summary" aria-label="Resumen del plan"><div class="anc-v4-summary-inner">'
+      + '<span class="anc-v4-summary-kicker">TU SUSCRIPCIÓN</span>'
+      + '<div class="anc-v4-summary-title"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 19V13m-9-5 9 5 9-5"/></svg><div><strong>' + escHtml(p.name) + '</strong><small id="v4-sum-dur"></small></div></div>'
+      + '<div class="anc-v4-summary-lines"><div><span>Modalidad</span><strong>' + modeLabel + '</strong></div><div><span>Disponibilidad</span><strong style="color:var(--v4-green);">' + stockTxt + '</strong></div><div><span>Garantía</span><strong>' + escHtml(p.warranty || 'Verificada') + '</strong></div><div><span>Moneda</span><strong>' + CURRENCY + '</strong></div></div>'
+      + '<div class="anc-v4-total"><div><span>Total del plan</span><strong class="anc-v4-live-price" id="v4-live-price"></strong></div><span class="anc-v4-period" id="v4-sum-period"></span></div>'
+      + '<button type="button" class="anc-v4-btn anc-v4-primary anc-v4-main-cta" id="v4-cta-btn"><svg viewBox="0 0 24 24"><path d="M2 3h3l3 12h11l3-9H6M9 20h.01M19 20h.01"/></svg><span id="v4-cta-txt">Continuar compra</span><span class="anc-v4-arrow">→</span></button>'
+      + '<span class="anc-v4-safe"><svg viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg> Pago verificado · Atención por WhatsApp</span>'
+      + '</div></aside>'
+      + '</div>'
+      + (p.image ? '<div class="anc-v4-lightbox" id="v4-lightbox" hidden><button type="button" class="anc-v4-light-close" id="v4-light-close" aria-label="Cerrar imagen"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><img src="' + escHtml(p.image) + '" alt="' + escHtml(p.name) + '"></div>' : '')
+      + '</div>';
+
+    var sel = 0;
+    var qty = 1;
+    var curView = mode === 'buy' ? 'review' : 'detail';
+
+    function updateSummary() {
+      var pl = plansList[sel] || plansList[0];
+      var totalTxt = money(pl.pricePEN * qty, pl.priceUSD * qty);
+      $('#v4-live-price', dlg).textContent = totalTxt;
+      $('#v4-sum-dur', dlg).textContent = (pl.label || '') + (pl.duration ? ' · ' + pl.duration : '');
+      $('#v4-sum-period', dlg).textContent = '/ ' + (pl.duration || '1 mes');
+      $('#v4-rev-meta', dlg).textContent = (pl.label || '') + ' · Cantidad: ' + qty;
+      $('#v4-rev-price', dlg).textContent = totalTxt;
+      $('#v4-qty', dlg).textContent = String(qty);
+    }
+
+    function setView(next) {
+      curView = next;
+      $('#v4-detail-view', dlg).hidden = next !== 'detail';
+      $('#v4-review-view', dlg).hidden = next !== 'review';
+      $('#v4-step-label', dlg).textContent = next === 'detail' ? 'DETALLES' : 'RESUMEN';
+      $('#v4-cta-txt', dlg).textContent = next === 'detail' ? 'Continuar compra' : 'Ir a pagar';
+      $('#v4-content-scroll', dlg).scrollTop = 0;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      var sc = $('#v4-content-scroll', dlg);
+      var bar = $('#v4-reading-bar', dlg);
+      if (!sc || !bar) return;
+      var max = sc.scrollHeight - sc.clientHeight;
+      bar.style.width = (max > 1 ? Math.max(0, Math.min(100, (sc.scrollTop / max) * 100)) : 100) + '%';
+    }
+
+    dlg.querySelectorAll('[data-v4-plan]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (el.classList.contains('is-disabled')) return;
+        sel = +el.getAttribute('data-v4-plan') || 0;
+        dlg.querySelectorAll('[data-v4-plan]').forEach(function (x, j) {
+          x.classList.toggle('is-checked', j === sel);
+          x.setAttribute('aria-checked', String(j === sel));
+        });
+        updateSummary();
       });
     });
-    $('#anc-quick-buy').addEventListener('click', function () {
-      var pl = p.plans[sel];
-      var qEl = $('#anc-quick-qty');
-      var q = qEl ? Math.max(1, +qEl.textContent || 1) : 1;
-      var payload = { slug: p.slug, plan: sel, qty: q, amount: CURRENCY === 'PEN' ? pl.pricePEN * q : pl.priceUSD * q, currency: CURRENCY };
+
+    $('#v4-q-minus', dlg).addEventListener('click', function () {
+      qty = Math.max(1, qty - 1);
+      updateSummary();
+    });
+    $('#v4-q-plus', dlg).addEventListener('click', function () {
+      var max = Math.max(1, Math.min(10, (plansList[sel] && plansList[sel].stock) || 10));
+      qty = Math.min(max, qty + 1);
+      updateSummary();
+    });
+    $('#v4-close-btn', dlg).addEventListener('click', function () { dlg.close(); });
+    $('#v4-back-btn', dlg).addEventListener('click', function () { setView('detail'); });
+    $('#v4-copy-btn', dlg).addEventListener('click', function () {
+      var pl = plansList[sel] || plansList[0];
+      var txt = 'Pedido: ' + p.name + ' · ' + (pl.label || '') + ' × ' + qty + ' · ' + money(pl.pricePEN * qty, pl.priceUSD * qty);
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(function () {});
+      toast('Resumen copiado', 'ok');
+    });
+    $('#v4-cta-btn', dlg).addEventListener('click', function () {
+      if (curView === 'detail') { setView('review'); return; }
+      var pl = plansList[sel] || plansList[0];
+      var payload = { slug: p.slug, plan: sel, qty: qty, amount: CURRENCY === 'PEN' ? pl.pricePEN * qty : pl.priceUSD * qty, currency: CURRENCY };
       sessionStorage.setItem('anc-checkout', JSON.stringify(payload));
       dlg.close();
       location.href = '/checkout';
     });
+    var scEl = $('#v4-content-scroll', dlg);
+    if (scEl) scEl.addEventListener('scroll', updateProgress, { passive: true });
+    var zoomBtn = $('#v4-zoom-btn', dlg);
+    var lb = $('#v4-lightbox', dlg);
+    if (zoomBtn && lb) {
+      zoomBtn.addEventListener('click', function () { lb.hidden = false; });
+      $('#v4-light-close', dlg).addEventListener('click', function () { lb.hidden = true; });
+      lb.addEventListener('click', function (e) { if (e.target === lb) lb.hidden = true; });
+    }
+
+    updateSummary();
+    setView(curView);
+    dlg.showModal();
+    requestAnimationFrame(updateProgress);
   }
 
   /* ---------- Delegación global ---------- */
   document.addEventListener('click', function (e) {
     var open = e.target.closest('[data-open]');
-    if (open) { e.preventDefault(); openProduct(open.getAttribute('data-open')); return; }
+    if (open) { e.preventDefault(); openProduct(open.getAttribute('data-open'), open.getAttribute('data-open-mode') || 'detail'); return; }
     var fav = e.target.closest('[data-fav]');
     if (fav) {
       e.preventDefault();
